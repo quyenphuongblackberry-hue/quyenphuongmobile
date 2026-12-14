@@ -224,7 +224,7 @@
 
     <style>
       .combo{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:26px}
-      .combo-gallery #comboMain{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:#0c1322;display:block}
+      .combo-gallery>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:#0c1322;display:block}
       .combo-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
       .combo-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent;opacity:.8;transition:.15s}
       .combo-thumbs img:hover{border-color:var(--amber);opacity:1}
@@ -303,16 +303,42 @@
       </div>
     </div>
 
-    <div class="prods">
-      <div class="prod">
-        <div class="pimg">⌚</div>
-        <div class="pb">
-          <span class="ptag">Đồng hồ · Zin 98–99%</span>
-          <h3>Xiaomi Watch S1 Active</h3>
-          <p>AMOLED 1.43", nghe gọi Bluetooth, GPS 2 băng tần, chống nước 5ATM, pin cả tuần. Kèm dock sạc zin + dây đeo.</p>
-          <div class="pr"><span class="price">800.000đ</span><span class="old">1.200.000đ</span></div>
+    <div class="combo">
+      <div class="combo-gallery">
+        <img id="watchMain" src="watch-1.webp" alt="Xiaomi Watch S1 Active màu trắng Moon White">
+        <div class="combo-thumbs">
+          <img src="watch-1.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch S1 Active mặt trước">
+          <img src="watch-2.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch đeo trên tay">
+          <img src="watch-3.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Đồng hồ kết nối app Mi Fitness">
+          <img src="watch-4.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch cầm trên tay">
+          <img src="watch-5.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Cạnh đồng hồ, nút HOME">
+          <img src="watch-6.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Mặt lưng cảm biến đồng hồ">
         </div>
       </div>
+      <div class="combo-info">
+        <span class="hot">⌚ Zin 98% · Màu Moon White · Chỉ 800K</span>
+        <h3>Xiaomi Watch S1 Active — đẹp, pin trâu, nghe gọi + GPS</h3>
+        <div class="combo-price"><span class="price">800.000đ</span><span class="ship" style="text-decoration:line-through;color:var(--mute);font-weight:600">1.200.000đ</span></div>
+        <ul>
+          <li>🔋 <b>Pin trâu 5–12 ngày</b> — cả tuần mới phải sạc một lần</li>
+          <li>📞 <b>Nghe gọi trực tiếp trên đồng hồ</b> (có loa + mic) — điện thoại để trong túi vẫn nghe gọi</li>
+          <li>🛰️ <b>GPS độc lập</b> — chạy bộ, đạp xe không cần mang điện thoại vẫn ghi đủ lộ trình</li>
+          <li>🌈 Màn AMOLED màu tươi, đen sâu, ra nắng vẫn nhìn rõ</li>
+          <li>🎵 Bộ nhớ 4GB chép nhạc, kết nối tai nghe/loa Bluetooth nghe offline</li>
+          <li>❤️ Nhịp tim, SpO2, theo dõi giấc ngủ, đếm bước · nhiều chế độ thể thao (chạy, đạp, bơi, gym…)</li>
+          <li>📲 Nhận thông báo cuộc gọi, tin nhắn, Zalo, Facebook · app Mi Fitness đồng bộ tốt</li>
+          <li>✅ Ngoại hình 98%, zin all chưa sửa · kèm dây silicon + dock sạc · BH 1 tháng</li>
+        </ul>
+        <p class="note">💠 Viền thép bạc, màu trắng Moon White — đeo đi làm hay đi chơi đều hợp. Dưới 1 triệu mà đủ AMOLED, nghe gọi, GPS riêng, nhạc offline và pin cả tuần thì khó tìm con nào ngon hơn. Số lượng có hạn.</p>
+        <div class="cta">
+          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
+          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
+          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem thêm trên Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prods">
       <div class="prod">
         <div class="pimg">📱</div>
         <div class="pb">
