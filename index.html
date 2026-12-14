@@ -220,7 +220,56 @@
 <section style="padding-top:0">
   <div class="wrap">
     <h2 class="sh">Sản phẩm <span class="accent">nổi bật</span></h2>
-    <p class="sub">Một vài máy đang có tại shop. Hàng về liên tục — xem đầy đủ & mới nhất trên Facebook của shop.</p>
+    <p class="sub">Combo bán chạy nhất shop + hàng về liên tục — xem đầy đủ & mới nhất trên Facebook.</p>
+
+    <style>
+      .combo{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:26px}
+      .combo-gallery #comboMain{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:#0c1322;display:block}
+      .combo-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+      .combo-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent;opacity:.8;transition:.15s}
+      .combo-thumbs img:hover{border-color:var(--amber);opacity:1}
+      .combo-info .hot{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+      .combo-info h3{font-size:21px;margin-bottom:10px;line-height:1.25}
+      .combo-price{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+      .combo-price .price{font-size:27px;font-weight:900;color:var(--amber)}
+      .combo-price .ship{font-size:13px;color:var(--green);font-weight:700}
+      .combo-info ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+      .combo-info li{font-size:13.5px;color:var(--dim)}
+      .combo-info .note{font-size:12px;color:var(--mute);background:rgba(255,179,64,.08);border-radius:8px;padding:9px 11px;margin-bottom:16px}
+      @media(max-width:760px){.combo{grid-template-columns:1fr}}
+    </style>
+    <div class="combo">
+      <div class="combo-gallery">
+        <img id="comboMain" src="combo-sac-1.webp" alt="Combo sạc AUKEY 30W và cáp Anker 240W">
+        <div class="combo-thumbs">
+          <img src="combo-sac-1.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Combo sạc">
+          <img src="combo-sac-2.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Củ AUKEY 30W cổng USB-C">
+          <img src="combo-sac-3.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Chân cắm củ sạc">
+          <img src="combo-sac-4.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Thông số củ sạc 30W PD">
+          <img src="combo-sac-5.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Cáp Anker 240W bọc dù">
+        </div>
+      </div>
+      <div class="combo-info">
+        <span class="hot">🔥 Combo bán chạy · Free ship</span>
+        <h3>Combo sạc nhanh: Củ AUKEY 30W + Cáp Anker 240W</h3>
+        <div class="combo-price"><span class="price">180.000đ</span><span class="ship">🚚 Free ship toàn quốc</span></div>
+        <ul>
+          <li>⚡ <b>Củ AUKEY Minima 30W (PW0040)</b> — hàng nội địa Nhật (au/KDDI), PD 3.0 + PPS, nhỏ như củ 20W Apple</li>
+          <li>📲 Có <b>PPS</b> → Samsung nhận đúng "Sạc siêu nhanh" 25W (nhiều củ rẻ không có)</li>
+          <li>🔗 <b>Cáp Anker USB-C 240W</b> bọc dù, dài 1m5, chip E-Marker, đầu bọc kim loại</li>
+          <li>📱 Sạc nhanh iPhone 8→17, Samsung 25W, Pixel, iPad, MacBook Air M1/M2, Switch…</li>
+          <li>🛡️ Chuẩn an toàn Nhật: FCC · ETL · RoHS · cách điện 2 lớp. Chân dẹt gập gọn</li>
+          <li>✅ Bảo hành 3 tháng, lỗi đổi mới</li>
+        </ul>
+        <p class="note">⚠️ Xiaomi/Oppo/Vivo/Realme/OnePlus: vẫn sạc nhanh chuẩn PD nhưng không lên sạc siêu nhanh riêng của hãng. Laptop cần từ 45W trở lên thì cần đổi củ to hơn (cáp vẫn dùng tốt).</p>
+        <div class="cta">
+          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
+          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>
+          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Facebook</a>
+        </div>
+      </div>
+    </div>
+
     <div class="prods">
       <div class="prod">
         <div class="pimg">⌚</div>
