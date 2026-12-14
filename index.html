@@ -247,8 +247,9 @@
       <button class="fbtn active" data-cat="all">Tất cả</button>
       <button class="fbtn" data-cat="dienthoai">📱 Điện thoại</button>
       <button class="fbtn" data-cat="dongho">⌚ Đồng hồ</button>
-      <button class="fbtn" data-cat="phukien">🎧 Phụ kiện</button>
       <button class="fbtn" data-cat="laptop">💻 Laptop</button>
+      <button class="fbtn" data-cat="amthanh">📻 Âm thanh</button>
+      <button class="fbtn" data-cat="phukien">🎧 Phụ kiện</button>
     </div>
 
     <div class="shop-grid" id="prodGrid"></div>
@@ -397,7 +398,7 @@
   document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
 
   /* ====== DỮ LIỆU SẢN PHẨM — thêm sản phẩm mới chỉ cần copy 1 khối { } vào mảng này ====== */
-  const CATLABEL={dienthoai:'Điện thoại',dongho:'Đồng hồ',phukien:'Phụ kiện',laptop:'Laptop'};
+  const CATLABEL={dienthoai:'Điện thoại',dongho:'Đồng hồ',phukien:'Phụ kiện',laptop:'Laptop',amthanh:'Âm thanh'};
   const PRODUCTS=[
     {
       cat:'dienthoai', tag:'📱 Siêu nhỏ 3"',
@@ -513,6 +514,241 @@
       ],
       note:'⚠️ Xiaomi/Oppo/Vivo/Realme/OnePlus: vẫn sạc nhanh chuẩn PD nhưng không lên sạc siêu nhanh riêng của hãng. Laptop cần từ 45W trở lên thì cần đổi củ to hơn (cáp vẫn dùng tốt).',
       fb:'https://www.facebook.com/share/p/1ADBaxttvc/'
+    },
+    {
+      cat:'laptop', tag:'💻 2-in-1 · Core Ultra 7',
+      name:'Dell Latitude 7350 2-in-1 — màn cảm ứng xoay 360°',
+      badge:'💻 Doanh nhân cao cấp · Intel Evo vPro · Màn cảm ứng',
+      price:'18.500.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng sạc zin Dell',
+      teaser:'Laptop doanh nhân cao cấp Dell Latitude 7000, chip Core Ultra 7 (Meteor Lake, có NPU AI). Màn 13.3" cảm ứng xoay gập 360° thành máy tính bảng. Mỏng nhẹ, vỏ kim loại.',
+      imgs:['dell-1.jpg','dell-2.jpg','dell-3.jpg'],
+      bullets:[
+        '⚙️ <b>Intel Core Ultra 7 165U</b> (12 nhân 14 luồng, Meteor Lake, có NPU xử lý AI riêng) · RAM <b>16GB LPDDR5x 6400MHz</b> · SSD <b>512GB NVMe</b> WD SN740 (PCIe Gen 4) · Windows 11 Pro bản quyền',
+        '🔄 <b>Bản lề xoay 360°</b> — dùng 4 kiểu: laptop, dựng lều xem phim, gập ngược trình chiếu, gập hẳn thành máy tính bảng · màn <b>13.3" 16:10 cảm ứng 10 điểm</b>',
+        '🪶 Vỏ kim loại màu bạc mỏng gọn, bỏ túi xách đi làm nhẹ nhàng · bàn phím đèn nền có <b>phím Copilot</b> · vân tay ở nút nguồn · webcam hồng ngoại đăng nhập khuôn mặt (Windows Hello)',
+        '🔌 Đủ cổng: <b>2× Type-C Thunderbolt 4</b> (sạc, xuất màn, cắm dock) · HDMI · USB-A · jack 3.5mm',
+        '✅ Dòng Latitude 7000 — doanh nhân cao cấp, bảo mật tốt (vPro, vân tay, khuôn mặt), pin ổn · máy đẹp, pin chai ~11% còn tốt · kèm sạc zin Dell Type-C · BH 3 tháng'
+      ],
+      note:'⚠️ RAM 16GB hàn liền main, không nâng cấp được (nhưng đủ dùng thoải mái). Không phải máy gaming, không có card rời — văn phòng, họp/học online, lập trình, Photoshop/Lightroom cơ bản, AutoCAD 2D, game nhẹ (LMHT, Valorant setting thấp) đều ổn; game nặng, dựng video 4K, render 3D thì không nên. Bút cảm ứng không kèm theo.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'laptop', tag:'💻 Nhật · <1kg',
+      name:"Panasonic Let's Note CF-SV9 — laptop Nhật siêu nhẹ",
+      badge:'💻 Hàng Nhật · Đẹp 98% · Dưới 1kg',
+      price:'5.000.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng sạc zin',
+      teaser:'Laptop Nhật 12.1" chỉ dưới 1kg, vỏ magie siêu bền. Core i5 gen 10 · 8GB · SSD 512GB · màn 16:10 · đủ cổng không cần hub. Đẹp 98%.',
+      imgs:['lap-1.jpg','lap-2.jpg','lap-3.jpg','lap-4.jpg'],
+      bullets:[
+        '💻 <b>Core i5 thế hệ 10 · RAM 8GB · SSD Samsung 512GB</b> chính hãng · Windows bản quyền kích hoạt vĩnh viễn',
+        '📐 Màn <b>12.1" 1920×1200 (16:10)</b> chống chói — mở Excel/Word đỡ phải cuộn · nặng <b>chưa tới 1kg</b>',
+        '🪶 Vỏ hợp kim magie siêu bền (chịu nén 100kgf, rơi 76cm) · bàn phím chống tràn nước · hàng lắp ráp tại Nhật',
+        '🔌 Đủ cổng không cần hub: <b>3× USB-A 3.0 · USB-C Thunderbolt (sạc + xuất màn) · HDMI · VGA · LAN · khe SD · jack 3.5mm</b>',
+        '🔋 Pin còn tốt, làm văn phòng hơn 6 tiếng · có chế độ sạc giới hạn 80% giữ pin bền',
+        '✅ Đẹp 98%, zin nguyên bản chưa bung sửa · tặng kèm sạc zin Panasonic · BH phần cứng 3 tháng, màn 1 tuần'
+      ],
+      note:'⚠️ RAM 8GB hàn liền không nâng cấp được. Hợp làm văn phòng, Excel, Word, họp online, xem phim; không hợp dựng video hay game nặng. Máy dùng bền, đáng tiền cho người cần máy nhẹ đi làm.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'dongho', tag:'💎 Kính sapphire',
+      name:'Xiaomi Watch S1 — vỏ thép, kính sapphire',
+      badge:'⌚ Vỏ thép không gỉ · Kính sapphire · Chỉ 1 triệu',
+      price:'1.000.000đ', old:'', ship:'🚚 Ship toàn quốc · BH 1 tháng',
+      teaser:'Bản cao cấp vỏ thép + kính sapphire chống xước. Màn AMOLED 1.43", nghe gọi Bluetooth, GPS độc lập, pin 5–7 ngày.',
+      imgs:['ws1-1.jpg','ws1-2.jpg','ws1-3.jpg','ws1-4.jpg'],
+      bullets:[
+        '💎 <b>Vỏ thép không gỉ + kính sapphire</b> chống xước — bản cao cấp hơn hẳn bản nhựa',
+        '🌈 Màn <b>AMOLED 1.43" 466×466</b> sắc nét, màu tươi, ra nắng nhìn rõ',
+        '📞 <b>Nghe gọi Bluetooth</b> ngay trên đồng hồ (loa + mic) · GPS độc lập ghi lộ trình không cần mang điện thoại',
+        '❤️ Nhịp tim, SpO2, theo dõi giấc ngủ, hơn 100 chế độ thể thao · app Mi Fitness đồng bộ tốt',
+        '🔋 Pin <b>5–7 ngày</b> dùng thường · nhận thông báo cuộc gọi, tin nhắn, Zalo, Facebook'
+      ],
+      note:'⚠️ Nghe gọi qua Bluetooth (kết nối điện thoại), không gắn SIM riêng. Bật màn hình luôn sáng (AOD) sẽ hao pin nhanh hơn. Khác với bản Watch S1 Active (vỏ nhựa).',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'📷 Xoay 360° · 2MP',
+      name:'Camera WiFi Uniarch 2MP — xoay 360°, đàm thoại 2 chiều',
+      badge:'📷 Chính hãng Uniview · Full HD · Chỉ 200K',
+      price:'200.000đ', old:'', ship:'🚚 Ship toàn quốc · BH 6 tháng',
+      teaser:'Camera WiFi trông nhà/cửa hàng, xoay 360°, Full HD 1080P, đàm thoại 2 chiều, nhìn đêm 10m. Hãng Uniview, app tiếng Việt, máy chủ tại VN.',
+      imgs:['cam-1.jpg','cam-2.jpg','cam-3.jpg','cam-4.jpg'],
+      bullets:[
+        '🔄 <b>Xoay 360°</b> tự bám theo người đi qua, ít điểm mù · <b>Full HD 1080P</b> nét, ban đêm hồng ngoại nhìn xa 10m',
+        '🗣️ Có loa & mic <b>đàm thoại 2 chiều</b> — ngồi đâu cũng nói chuyện với người ở nhà · người lạ thì bật còi hú đuổi đi',
+        '🧠 <b>Nhận diện người thông minh</b>, lọc bớt báo động nhầm do lá cây đung đưa hay ánh đèn',
+        '📶 Kết nối <b>WiFi 2.4GHz</b> hoặc cắm dây mạng LAN (RJ45) · lưu thẻ nhớ tối đa 128GB hoặc gắn đầu ghi NVR',
+        '📱 Xem qua app <b>UniEase</b> tiếng Việt, không quảng cáo, có cả phần mềm trên máy tính · <b>máy chủ đặt tại Việt Nam</b>, yên tâm dữ liệu',
+        '📦 Trong hộp có nguồn, cáp, đế bắt tường, vít nở · hàng chính hãng Uniview · BH 6 tháng'
+      ],
+      note:'⚠️ Camera chỉ bắt WiFi 2.4GHz (không bắt 5GHz — nhưng modem nhà mạng bây giờ đều phát cả 2 sóng nên không lo). Máy chưa kèm thẻ nhớ: cần thì shop có thẻ 16GB thêm 100k, 32GB thêm 150k.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'🔌 Nhật 30W',
+      name:'Củ sạc AUKEY Minima 30W — nhỏ gọn, sạc nhanh',
+      badge:'🔌 Hàng nội địa Nhật · Mới nguyên hộp',
+      price:'99.000đ', old:'', ship:'🚚 Ship toàn quốc 20k',
+      teaser:'Củ sạc 30W nhỏ bằng củ 20W Apple, PD 3.0 + PPS. Sạc nhanh iPhone, Samsung 25W, MacBook Air. Hàng Nhật mới nguyên hộp.',
+      imgs:['cu-1.jpg','cu-2.jpg','cu-3.jpg'],
+      bullets:[
+        '⚡ <b>Củ AUKEY Minima 30W</b> — hàng nội địa Nhật (au/KDDI), mới nguyên hộp, nhỏ như củ 20W Apple',
+        '📲 1 cổng Type-C · PD 3.0 + <b>PPS</b> → Samsung nhận đúng "Sạc siêu nhanh" 25W',
+        '📱 Sạc nhanh iPhone 8→17, Samsung 25W, Pixel, iPad, <b>MacBook Air M1/M2</b>, Switch, tai nghe, đồng hồ…',
+        '🛡️ Chân dẹt gập gọn · 100–240V · bảo vệ quá áp, chống chập, kiểm soát nhiệt · chuẩn FCC · ETL · RoHS · chỉ 45g',
+        '✅ Bảo hành 3 tháng, lỗi đổi mới'
+      ],
+      note:'⚠️ Bán củ, không kèm cáp. Xiaomi/Oppo/Vivo/Realme vẫn sạc nhanh chuẩn PD nhưng không lên sạc siêu nhanh riêng của hãng. Laptop cần từ 45W trở lên thì củ này không đủ.',
+      fb:'https://www.facebook.com/share/p/1ADBaxttvc/'
+    },
+    {
+      cat:'phukien', tag:'📶 5G · Hàng Nhật',
+      name:'Bộ phát WiFi 5G NEC A201NE (Pocket WiFi)',
+      badge:'📶 5G thật · Hàng Nhật SoftBank · Chạy điện trực tiếp',
+      price:'1.000.000đ', old:'', ship:'🚚 Ship toàn quốc',
+      teaser:'Bộ phát WiFi di động NEC A201NE hàng Nhật, cắm SIM lên 5G thật. Chạy thẳng bằng điện ngoài không lo chai pin. Màn hình màu, vỏ chắc tay.',
+      imgs:['wifi5g-1.jpg','wifi5g-2.jpg','wifi5g-3.jpg'],
+      bullets:[
+        '⚡ <b>5G thật</b> — cắm SIM là lên 5G · VinaPhone & MobiFone chạy 5G đầy đủ, Viettel lên 5G (tuỳ khu vực)',
+        '🔌 <b>Chạy nguồn điện trực tiếp, không lo chai pin</b>: cắm sạc máy chạy thẳng bằng điện ngoài — để cố định cho camera, cửa hàng, ô tô chạy 24/24 không phồng pin · máy tự giới hạn sạc ~70% giữ pin bền',
+        '🇯🇵 <b>Hàng Nhật NEC</b> sản xuất cho nhà mạng SoftBank · vỏ nhám chắc tay, nút bấm vật lý, màn hình màu rõ nét, chạy lâu không treo, không chập chờn',
+        '🔋 Vẫn có pin dùng di động · cổng sạc Type-C'
+      ],
+      note:'⚠️ Dùng SIM Việt Nam thì máy phát WiFi băng tần 2.4GHz — vẫn thoải mái lướt web, YouTube, Zoom và camera.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'🔦 2 nguồn sáng',
+      name:'Đèn pin đa năng 2 nguồn sáng (kèm đèn lều)',
+      badge:'🔦 Đèn pin + đèn lều · Pin 18650 thay được · Sạc Type-C',
+      price:'160.000đ', old:'', ship:'🚚 FREE SHIP toàn quốc',
+      teaser:'Đèn pin đa năng 2 trong 1: đèn pin zoom cực sáng + dải đèn hông làm đèn lều/đèn bàn. Pin 18650 thay được, sạc Type-C. Đi câu, cắm trại, mất điện.',
+      imgs:['den-1.jpg','den-2.jpg','den-3.jpg'],
+      bullets:[
+        '🔦 <b>2 đèn trong 1 cây</b>: đèn trước LED trắng cực sáng có <b>zoom</b> kéo ra/vào (gom xa hoặc toả rộng) · đèn hông dải LED SMD dài làm đèn lều/đèn bàn · mỗi đèn công tắc riêng',
+        '🎛️ Đèn trước <b>5 chế độ</b> (mạnh/vừa/yếu/nháy/SOS) · đèn hông <b>4 chế độ</b> (trắng mạnh/trắng yếu/đỏ/đỏ nhấp nháy báo hiệu đỗ xe ven đường)',
+        '🔋 Pin <b>18650 1200mAh rời thay được</b> (date 04/2026, pin mới) · dùng 3–7 tiếng tuỳ chế độ · <b>sạc Type-C</b> chung cáp điện thoại Android',
+        '🎒 Thân hợp kim nhôm chắc tay, dài 16cm, đường kính 3.5cm · có móc ở đuôi, treo lều/móc balo/móc xe đều được',
+        '📦 Trong hộp: thân đèn, chụp tán sáng đủ màu (lắp vào thành đèn ngủ/đèn lều), cáp Type-C · FREE SHIP toàn quốc'
+      ],
+      note:'Hàng nội địa Trung, hợp kim nhôm hoàn thiện tốt, khớp nối chắc, nút bấm êm — cầm đầm tay chứ không ọp ẹp như đèn chợ. Hợp đi câu đêm, cắm trại, chạy xe đường xa hay khi mất điện.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'🔋 12 viên',
+      name:'Pin AA Amazon Basics (vỉ 12 viên)',
+      badge:'🔋 Pin Alkaline · Không chảy nước · HSD còn 6 năm',
+      price:'69.000đ', old:'', ship:'🚚 Ship toàn quốc',
+      teaser:'Pin tiểu AA Amazon Basics Alkaline, vỉ 12 viên chỉ 69k. Không chảy nước, hạn dùng còn 6 năm. Dùng cho điều khiển, đồ chơi, đèn…',
+      imgs:['pin-1.jpg','pin-2.jpg'],
+      bullets:[
+        '🔋 <b>Pin tiểu AA Amazon Basics</b> — hàng Alkaline xịn, vỉ <b>12 viên</b> chỉ 69k',
+        '💧 <b>Không chảy nước</b> làm hỏng thiết bị như pin rẻ · hạn sử dụng còn tới <b>6 năm</b>',
+        '🎮 Dùng cho điều khiển TV/điều hoà, đồ chơi, chuột không dây, đèn pin, đồng hồ…'
+      ],
+      note:'',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'🚗 Key 2 năm',
+      name:'Key Vietmap Live Pro — bản quyền 2 năm',
+      badge:'🚗 Cảnh báo phạt nguội · Nhập key trước, trả tiền sau',
+      price:'550.000đ', old:'', ship:'💳 Nhập key trước — kích hoạt xong mới trả tiền',
+      teaser:'Key bản quyền Vietmap Live Pro 2 năm (chỉ ~23k/tháng). Cảnh báo camera phạt nguội, tốc độ, biển báo, dẫn đường 3D. Hỗ trợ CarPlay & Android Auto.',
+      imgs:['vietmap-1.jpg'],
+      bullets:[
+        '📸 <b>Cảnh báo camera phạt nguội</b>: hơn 10.000 camera trên toàn quốc, báo trước khi xe tới gần',
+        '⏱️ <b>Cảnh báo tốc độ</b> theo giới hạn từng đoạn đường · cảnh báo biển báo (cấm rẽ, cấm vượt, khu dân cư)',
+        '🗺️ <b>Dẫn đường 3D</b> chỉ làn rõ ràng · thông tin trạm thu phí BOT báo trước · dữ liệu camera cập nhật thường xuyên',
+        '📱 Hỗ trợ <b>CarPlay & Android Auto</b> hiện thẳng trên màn hình ô tô',
+        '✅ <b>Nhập key trước, trả tiền sau</b> — shop gửi key + hướng dẫn, kích hoạt thành công rồi mới chuyển khoản, không lo mất tiền'
+      ],
+      note:'Phù hợp chủ xe gia đình, tài xế taxi/xe công nghệ/xe tải/xe khách chạy tuyến dài, và người mới lái chưa quen đường. Liên hệ Zalo 0944 653 579 để nhận key và hỗ trợ cài đặt.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'amthanh', tag:'🎧 JBL chính hãng',
+      name:'Tai nghe Bluetooth JBL Live 25BT',
+      badge:'🎧 JBL chính hãng · Vòng cổ · Pin 8 tiếng',
+      price:'280.000đ', old:'', ship:'🚚 Ship toàn quốc · Mới nguyên hộp',
+      teaser:'Tai nghe Bluetooth JBL chính hãng, kiểu vòng cổ, có mic đàm thoại, pin ~8 tiếng. Chất âm JBL Signature, bass dày chắc. Màu đỏ.',
+      imgs:['jbl-1.jpg','jbl-2.jpg','jbl-3.jpg'],
+      bullets:[
+        '🔊 Chất âm <b>JBL Signature Sound</b> — bass dày, chắc, có lực mà không ù không bục như tai rẻ tiền · giọng hát rõ, bass không đè lên giọng ca sĩ',
+        '🎵 Cân bằng, nghe lâu không mệt — nghe nhạc trẻ, EDM, remix, xem phim, podcast, học online đều ổn',
+        '📿 Kiểu <b>vòng cổ</b>, có kẹp áo — không sợ rơi mất một bên, tháo ra vắt cổ luôn · đi xe máy, chạy bộ, tập gym gọn gàng',
+        '🎙️ Bluetooth không dây · remote 3 nút trên dây · có mic đàm thoại · pin khoảng <b>8 tiếng</b> · màu đỏ',
+        '🎁 Mới nguyên hộp, hộp đẹp làm quà tặng rất hợp · BH 3 tháng'
+      ],
+      note:'Thương hiệu âm thanh Mỹ gần 80 năm. Trong tầm 300k, chất âm hơn hẳn mặt bằng chung, nhất là phần bass — không phải tai hi-end cho người chơi âm thanh chuyên sâu.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'amthanh', tag:'📻 Nội địa Nhật',
+      name:'Đài CD – Cassette – FM Toshiba TY-CDM2',
+      badge:'📻 Nội địa Nhật · 3 trong 1 · Còn hộp',
+      price:'1.000.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng cục đổi nguồn',
+      teaser:'Đài 3 trong 1: CD, băng cassette, FM/AM. Cỡ mini để đầu giường. Hàng nội địa Nhật, còn hộp, đẹp như ảnh.',
+      imgs:['radio-1.jpg','radio-2.jpg','radio-3.jpg'],
+      bullets:[
+        '📀 Nghe <b>CD & CD-R/RW</b> (không đọc MP3) · tắt bật phát tiếp đúng chỗ đang nghe dở',
+        '📼 Nghe <b>băng cassette</b>, có nút <b>ghi âm</b> (thu từ CD hoặc đài vào băng) · cửa băng to',
+        '📻 Đài <b>FM 76–108MHz</b> đủ kênh VN + sóng AM · hẹn giờ tắt sau 60 phút tiện nghe trước khi ngủ',
+        '🔊 Công suất 1.0W × 2 loa · có cổng tai nghe · nút bấm to kiểu phím đàn, người già dùng thoải mái',
+        '📦 Cỡ mini ~23×11×20cm, kê đầu giường hay góc bàn · còn hộp, máy đẹp · BH 3 tháng'
+      ],
+      note:'⚠️ Máy dùng điện 100V Nhật — cắm điện nhà phải qua bộ đổi nguồn 220→110V (shop tặng kèm). Chạy được bằng 6 pin (mua riêng). Không có cổng AUX, không cắm điện thoại làm loa được.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'amthanh', tag:'📻 Dáng đứng mỏng',
+      name:'Đài CD Toshiba Aurex TY-C260',
+      badge:'📻 Nội địa Nhật · Có cổng AUX · Mỏng 6,2cm',
+      price:'800.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng cục đổi nguồn',
+      teaser:'Đài CD dáng đứng mỏng chỉ 6,2cm, nghe CD, FM/AM, có cổng AUX cắm điện thoại làm loa. Hàng nội địa Nhật.',
+      imgs:['aurex-1.jpg','aurex-2.jpg','aurex-3.jpg'],
+      bullets:[
+        '📀 Nghe <b>CD & CD-R/RW</b> (không MP3) · lập đoạn A–B, lặp bài, phát ngẫu nhiên, tự xếp thứ tự · tắt bật phát tiếp đúng chỗ',
+        '📻 Đài <b>FM 76–108MHz</b> đủ kênh VN + AM · lưu sẵn 10 kênh FM & 5 kênh AM · hẹn giờ tắt tối đa 120 phút',
+        '🔌 Có <b>cổng AUX</b> cắm điện thoại làm loa · có cổng tai nghe · nút Bass tăng tiếng trầm · 1.5W × 2 loa tiếng to rõ',
+        '📐 Dáng đứng mỏng chỉ <b>6,2cm</b>, kê bàn/bệ cửa sổ/kệ đều gọn · BH 3 tháng'
+      ],
+      note:'⚠️ Mặt máy có 1 vết ố vàng nhẹ ở góc dưới bên phải (xem kỹ ảnh). Hộp đi kèm là hộp đời TY-C261 (gần giống hệt), không đúng mã máy. Máy dùng điện 100V Nhật — cần bộ đổi nguồn 220→110V (shop tặng kèm); chạy được bằng 6 pin AA (mua riêng).',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'amthanh', tag:'📻 Tròn xinh · Có quai',
+      name:'Đài CD Toshiba Aurex TY-C161',
+      badge:'📻 Nội địa Nhật · 5 chế độ âm thanh · Có quai xách',
+      price:'800.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng cục đổi nguồn',
+      teaser:'Đài CD tròn xinh màu trắng, có quai xách. Nghe CD, FM/AM, cổng AUX làm loa cho điện thoại. 5 chế độ âm thanh.',
+      imgs:['c161-1.jpg','c161-2.jpg','c161-3.jpg'],
+      bullets:[
+        '📀 Nghe <b>CD & CD-R/RW</b> (không MP3) · lặp đoạn A–B, nháy 10 bài · tắt bật phát tiếp đúng chỗ',
+        '🎚️ <b>5 chế độ âm thanh</b>: Flat, Rock, Pop, Jazz, Classic · 1.5W × 2 loa',
+        '📻 Đài <b>FM 76–108MHz</b> đủ kênh VN + AM · lưu sẵn 10 kênh FM & 5 kênh AM · hẹn giờ tắt tối đa 120 phút',
+        '🔌 Có <b>cổng AUX</b> cắm điện thoại làm loa · có cổng tai nghe · kiểu dáng tròn, có <b>quai xách</b> tiện mang đi',
+        '🔋 Chạy pin ~14 tiếng nghe đài, ~3 tiếng nghe CD · còn hộp, máy đẹp · BH 3 tháng'
+      ],
+      note:'⚠️ Máy dùng điện 100V Nhật — cần bộ đổi nguồn 220→110V (shop tặng kèm). Chạy được bằng 6 pin AA (mua riêng).',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'amthanh', tag:'📻 Loa 8cm · Có quai',
+      name:'Đài CD Toshiba TY-C15',
+      badge:'📻 Nội địa Nhật · Dễ dùng · Có quai xách',
+      price:'800.000đ', old:'', ship:'🚚 Ship toàn quốc · Tặng cục đổi nguồn',
+      teaser:'Đài CD nhỏ gọn, bấm nút nào ra chức năng nấy, rất dễ dùng. Nghe CD, FM/AM, có cổng AUX làm loa. Nội địa Nhật, còn hộp.',
+      imgs:['c15-1.jpg','c15-2.jpg','c15-3.jpg'],
+      bullets:[
+        '📀 Nghe <b>CD & CD-R/RW</b> (không MP3) · lặp bài, xáo bài, tự xếp thứ tự · bấm nút nào ra chức năng nấy, rất dễ dùng',
+        '📻 Đài <b>FM 76–108MHz</b> đủ kênh VN + AM · lưu sẵn 4 kênh mỗi loại · hẹn giờ tự tắt khi đi ngủ',
+        '🔌 Có <b>cổng AUX</b> cắm điện thoại làm loa · có cổng tai nghe · 2 loa 8cm · quai cầm liền thân, nhẹ',
+        '📦 Còn hộp, máy đẹp như ảnh · BH 3 tháng'
+      ],
+      note:'⚠️ Máy dùng điện 100V Nhật — cần bộ đổi nguồn 220→110V (shop tặng kèm). Chạy được bằng pin (6 viên, mua riêng).',
+      fb:'https://www.facebook.com/Quyenphuong216'
     }
   ];
 
