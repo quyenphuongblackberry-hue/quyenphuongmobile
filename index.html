@@ -145,82 +145,48 @@
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
+<!-- BANNER -->
+<style>
+  .banner{padding:24px 0 6px}
+  .banner-box{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.1);
+    background:radial-gradient(120% 150% at 0% 0%,rgba(224,32,42,.38),transparent 55%),radial-gradient(130% 150% at 100% 100%,rgba(39,169,225,.3),transparent 55%),linear-gradient(135deg,#141d30,#0b1220);
+    display:grid;grid-template-columns:1.45fr .85fr;gap:26px;align-items:center;padding:34px 38px;box-shadow:0 30px 62px -34px rgba(0,0,0,.85)}
+  .banner-badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--amber);background:rgba(255,179,64,.14);border:1px solid rgba(255,179,64,.35);padding:5px 14px;border-radius:999px}
+  .banner-left h1{font-size:35px;font-weight:900;letter-spacing:.4px;line-height:1.1;margin:13px 0 10px;
+    background:linear-gradient(90deg,#fff,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .banner-left p{color:var(--dim);font-size:15px;max-width:580px;margin-bottom:20px}
+  .banner-left p b{color:var(--txt)}
+  .banner-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .banner-right{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bstat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;backdrop-filter:blur(4px)}
+  .bstat b{display:block;font-size:22px;font-weight:900;color:var(--amber);line-height:1.1}
+  .bstat span{font-size:11.5px;color:var(--dim)}
+  @media(max-width:760px){.banner-box{grid-template-columns:1fr;padding:26px 22px}.banner-left h1{font-size:27px}.banner-right{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:460px){.banner-box{padding:22px 18px}.banner-right{grid-template-columns:repeat(2,1fr)}.banner-left h1{font-size:23px}}
+</style>
+<section class="banner">
   <div class="wrap">
-    <div>
-      <span class="tag">⭐ Gần 20 năm tại Hà Nội · 42.000+ người theo dõi</span>
-      <h1>Điện thoại · Laptop · Đồng hồ · Phụ kiện — <em>máy mới & cũ, giá tốt, báo đúng tình trạng</em></h1>
-      <p>Hơn 20 năm trong nghề, Quyenphuong Mobile báo đúng tình trạng từng máy. Qua shop cầm máy test tận tay rồi mới trả tiền — bảo hành rõ ràng, uy tín lâu năm.</p>
-      <div class="cta">
-        <a href="tel:0944653579" class="btn p">📞 Gọi tư vấn</a>
-        <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem hàng mới (Facebook)</a>
-        <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>
+    <div class="banner-box">
+      <div class="banner-left">
+        <span class="banner-badge">⭐ Gần 20 năm tại Hà Nội · 42.000+ theo dõi</span>
+        <h1>QUYENPHUONG MOBILE</h1>
+        <p>Điện thoại · Laptop · Đồng hồ · Phụ kiện — <b>máy mới &amp; cũ, giá tốt, báo đúng tình trạng từng máy</b>. Test tận tay tại shop, bảo hành rõ ràng, ship toàn quốc.</p>
+        <div class="banner-cta">
+          <a href="#noibat" class="btn p">🛒 Xem sản phẩm</a>
+          <a href="tel:0944653579" class="btn s">📞 0944 653 579</a>
+          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>
+          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Facebook</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-card">
-      <h3>✅ Vì sao 42.000+ người theo dõi shop?</h3>
-      <ul>
-        <li><span class="chk">✓</span><span><b>Gần 20 năm</b> cùng một địa chỉ, một số điện thoại ở Hà Nội</span></li>
-        <li><span class="chk">✓</span><span><b>Báo đúng tình trạng</b> từng máy — không nói quá</span></li>
-        <li><span class="chk">✓</span><span><b>Test tận tay tại shop</b> rồi mới trả tiền</span></li>
-        <li><span class="chk">✓</span><span><b>Bảo hành rõ ràng</b>, hỗ trợ sau bán tận tình</span></li>
-        <li><span class="chk">✓</span><span><b>Đủ mặt hàng:</b> điện thoại, laptop, đồng hồ, phụ kiện</span></li>
-      </ul>
-      <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
-        <div class="stat"><b>~20</b><span>năm kinh nghiệm</span></div>
-        <div class="stat"><b>42K+</b><span>người theo dõi</span></div>
-        <div class="stat"><b>Uy tín</b><span>test tận tay</span></div>
+      <div class="banner-right">
+        <div class="bstat"><b>~20</b><span>năm uy tín</span></div>
+        <div class="bstat"><b>42K+</b><span>người theo dõi</span></div>
+        <div class="bstat"><b>Test</b><span>tận tay</span></div>
+        <div class="bstat"><b>Ship</b><span>toàn quốc</span></div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- DANH MỤC SẢN PHẨM -->
-<section id="sanpham">
-  <div class="wrap">
-    <h2 class="sh">Mặt hàng <span class="accent">kinh doanh</span></h2>
-    <p class="sub">Đa dạng máy mới và máy cũ chọn lọc — tất cả đều được kiểm tra, báo đúng tình trạng trước khi giao.</p>
-    <style>
-      a.card{text-decoration:none;color:inherit;display:block;cursor:pointer;position:relative}
-      a.card::after{content:"Xem →";position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:700;color:var(--cyan);opacity:0;transition:.15s}
-      a.card:hover::after{opacity:1}
-    </style>
-    <div class="grid">
-      <a class="card" href="#noibat" onclick="filterTo('dienthoai');return false;">
-        <div class="ic i1">📱</div>
-        <h3>Điện thoại</h3>
-        <p>iPhone, Samsung, Xiaomi, Oppo… máy mới & cũ chọn lọc, đã test kỹ.</p>
-      </a>
-      <a class="card" href="#noibat" onclick="filterTo('laptop');return false;">
-        <div class="ic i2">💻</div>
-        <h3>Laptop</h3>
-        <p>Laptop văn phòng, học tập, làm việc — giá hợp lý, kiểm tra kỹ trước khi giao.</p>
-      </a>
-      <a class="card" href="#noibat" onclick="filterTo('dongho');return false;">
-        <div class="ic i6">⌚</div>
-        <h3>Đồng hồ thông minh</h3>
-        <p>Smartwatch chính hãng & máy đẹp giá tốt, bảo hành rõ ràng.</p>
-      </a>
-      <a class="card" href="#noibat" onclick="filterTo('phukien');return false;">
-        <div class="ic i5">🎧</div>
-        <h3>Phụ kiện</h3>
-        <p>Pin, sạc, cáp, tai nghe, ốp lưng… phụ kiện cho điện thoại & laptop.</p>
-      </a>
-      <a class="card" href="#dichvu">
-        <div class="ic i3">🛠️</div>
-        <h3>Sửa chữa & cài đặt</h3>
-        <p>Thay pin, ép kính, cài đặt phần mềm, cứu dữ liệu, tối ưu máy.</p>
-      </a>
-      <a class="card" href="#lienhe">
-        <div class="ic i4">🔄</div>
-        <h3>Thu cũ · đổi mới</h3>
-        <p>Thu mua, lên đời máy — định giá đúng, nhanh gọn. Liên hệ để báo giá.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- SẢN PHẨM NỔI BẬT -->
 <section id="noibat" style="padding-top:0">
   <div class="wrap">
@@ -312,6 +278,52 @@
 
     <div class="seeall">
       <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem toàn bộ hàng mới trên Facebook</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- DANH MỤC SẢN PHẨM -->
+<section id="sanpham">
+  <div class="wrap">
+    <h2 class="sh">Mặt hàng <span class="accent">kinh doanh</span></h2>
+    <p class="sub">Đa dạng máy mới và máy cũ chọn lọc — tất cả đều được kiểm tra, báo đúng tình trạng trước khi giao.</p>
+    <style>
+      a.card{text-decoration:none;color:inherit;display:block;cursor:pointer;position:relative}
+      a.card::after{content:"Xem →";position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:700;color:var(--cyan);opacity:0;transition:.15s}
+      a.card:hover::after{opacity:1}
+    </style>
+    <div class="grid">
+      <a class="card" href="#noibat" onclick="filterTo('dienthoai');return false;">
+        <div class="ic i1">📱</div>
+        <h3>Điện thoại</h3>
+        <p>iPhone, Samsung, Xiaomi, Oppo… máy mới & cũ chọn lọc, đã test kỹ.</p>
+      </a>
+      <a class="card" href="#noibat" onclick="filterTo('laptop');return false;">
+        <div class="ic i2">💻</div>
+        <h3>Laptop</h3>
+        <p>Laptop văn phòng, học tập, làm việc — giá hợp lý, kiểm tra kỹ trước khi giao.</p>
+      </a>
+      <a class="card" href="#noibat" onclick="filterTo('dongho');return false;">
+        <div class="ic i6">⌚</div>
+        <h3>Đồng hồ thông minh</h3>
+        <p>Smartwatch chính hãng & máy đẹp giá tốt, bảo hành rõ ràng.</p>
+      </a>
+      <a class="card" href="#noibat" onclick="filterTo('phukien');return false;">
+        <div class="ic i5">🎧</div>
+        <h3>Phụ kiện</h3>
+        <p>Pin, sạc, cáp, tai nghe, ốp lưng… phụ kiện cho điện thoại & laptop.</p>
+      </a>
+      <a class="card" href="#dichvu">
+        <div class="ic i3">🛠️</div>
+        <h3>Sửa chữa & cài đặt</h3>
+        <p>Thay pin, ép kính, cài đặt phần mềm, cứu dữ liệu, tối ưu máy.</p>
+      </a>
+      <a class="card" href="#lienhe">
+        <div class="ic i4">🔄</div>
+        <h3>Thu cũ · đổi mới</h3>
+        <p>Thu mua, lên đời máy — định giá đúng, nhanh gọn. Liên hệ để báo giá.</p>
+      </a>
     </div>
   </div>
 </section>
