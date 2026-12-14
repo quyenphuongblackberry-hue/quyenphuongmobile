@@ -181,43 +181,48 @@
   <div class="wrap">
     <h2 class="sh">Mặt hàng <span class="accent">kinh doanh</span></h2>
     <p class="sub">Đa dạng máy mới và máy cũ chọn lọc — tất cả đều được kiểm tra, báo đúng tình trạng trước khi giao.</p>
+    <style>
+      a.card{text-decoration:none;color:inherit;display:block;cursor:pointer;position:relative}
+      a.card::after{content:"Xem →";position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:700;color:var(--cyan);opacity:0;transition:.15s}
+      a.card:hover::after{opacity:1}
+    </style>
     <div class="grid">
-      <div class="card">
+      <a class="card" href="#sp-dienthoai">
         <div class="ic i1">📱</div>
         <h3>Điện thoại</h3>
         <p>iPhone, Samsung, Xiaomi, Oppo… máy mới & cũ chọn lọc, đã test kỹ.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="#noibat">
         <div class="ic i2">💻</div>
         <h3>Laptop</h3>
         <p>Laptop văn phòng, học tập, làm việc — giá hợp lý, kiểm tra kỹ trước khi giao.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="#sp-dongho">
         <div class="ic i6">⌚</div>
         <h3>Đồng hồ thông minh</h3>
         <p>Smartwatch chính hãng & máy đẹp giá tốt, bảo hành rõ ràng.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="#sp-phukien">
         <div class="ic i5">🎧</div>
         <h3>Phụ kiện</h3>
         <p>Pin, sạc, cáp, tai nghe, ốp lưng… phụ kiện cho điện thoại & laptop.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="#dichvu">
         <div class="ic i3">🛠️</div>
         <h3>Sửa chữa & cài đặt</h3>
         <p>Thay pin, ép kính, cài đặt phần mềm, cứu dữ liệu, tối ưu máy.</p>
-      </div>
-      <div class="card">
+      </a>
+      <a class="card" href="#lienhe">
         <div class="ic i4">🔄</div>
         <h3>Thu cũ · đổi mới</h3>
         <p>Thu mua, lên đời máy — định giá đúng, nhanh gọn. Liên hệ để báo giá.</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- SẢN PHẨM NỔI BẬT -->
-<section style="padding-top:0">
+<section id="noibat" style="padding-top:0">
   <div class="wrap">
     <h2 class="sh">Sản phẩm <span class="accent">nổi bật</span></h2>
     <p class="sub">Combo bán chạy nhất shop + hàng về liên tục — xem đầy đủ & mới nhất trên Facebook.</p>
@@ -238,7 +243,7 @@
       .combo-info .note{font-size:12px;color:var(--mute);background:rgba(255,179,64,.08);border-radius:8px;padding:9px 11px;margin-bottom:16px}
       @media(max-width:760px){.combo{grid-template-columns:1fr}}
     </style>
-    <div class="combo">
+    <div class="combo" id="sp-phukien">
       <div class="combo-gallery">
         <img id="comboMain" src="combo-sac-1.webp" alt="Combo sạc AUKEY 30W và cáp Anker 240W">
         <div class="combo-thumbs">
@@ -270,7 +275,7 @@
       </div>
     </div>
 
-    <div class="combo">
+    <div class="combo" id="sp-dienthoai">
       <div class="combo-gallery">
         <img id="xcoverMain" src="xcover-1.jpg" alt="Samsung Galaxy Xcover Pro bản quốc tế">
         <div class="combo-thumbs">
@@ -303,7 +308,7 @@
       </div>
     </div>
 
-    <div class="combo">
+    <div class="combo" id="sp-dongho">
       <div class="combo-gallery">
         <img id="watchMain" src="watch-1.webp" alt="Xiaomi Watch S1 Active màu trắng Moon White">
         <div class="combo-thumbs">
