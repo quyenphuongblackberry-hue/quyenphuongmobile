@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUYENPHUONG MOBILE — Điện thoại · Laptop · Đồng hồ · Phụ kiện | Hà Nội</title>
+<meta name="description" content="Quyenphuong Mobile — gần 20 năm tại Hà Nội. Mua bán điện thoại, laptop, đồng hồ, phụ kiện (mới & cũ), báo đúng tình trạng từng máy. Test tận tay, bảo hành rõ ràng. Hotline 0944 653 579.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0f18; --bg2:#0e1524; --card:#131c2e; --line:rgba(255,255,255,.09);
+    --txt:#eef3fa; --dim:#9db0c6; --mute:#6c7c92;
+    --red:#e0202a; --red2:#ff5a3c; --blue:#27a9e1; --cyan:#7fe3ff; --green:#39d353; --amber:#ffb340;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  h2.sh{font-size:30px;font-weight:800;text-align:center;margin-bottom:8px}
+  .sub{text-align:center;color:var(--dim);max-width:660px;margin:0 auto 38px}
+  .accent{color:var(--cyan)}
+  .ph-note{background:rgba(255,179,64,.1);border:1px dashed rgba(255,179,64,.4);color:var(--amber);font-size:11px;padding:1px 7px;border-radius:6px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(10,15,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;
+    background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -6px rgba(224,32,42,.7)}
+  .brand b{font-size:15px;font-weight:800;letter-spacing:.3px;line-height:1.1}
+  .brand span{display:block;font-size:11px;color:var(--mute);font-weight:600}
+  .menu{display:flex;gap:4px;margin-left:auto;align-items:center}
+  .menu a{padding:8px 13px;border-radius:9px;font-size:14px;font-weight:600;color:var(--dim);transition:.15s}
+  .menu a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .call-btn{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff!important;padding:9px 16px!important;border-radius:10px;box-shadow:0 6px 16px -6px rgba(224,32,42,.7)}
+  .burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+
+  .hero{position:relative;padding:72px 0 60px;overflow:hidden;
+    background:radial-gradient(90% 80% at 85% -10%,rgba(224,32,42,.14),transparent 55%),radial-gradient(70% 70% at 0% 110%,rgba(39,169,225,.12),transparent 55%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--amber);background:rgba(255,179,64,.12);border:1px solid rgba(255,179,64,.3);padding:5px 13px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:40px;line-height:1.14;font-weight:900;letter-spacing:-.5px;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--dim);font-size:16px;max-width:520px;margin-bottom:26px}
+  .cta{display:flex;gap:11px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:12px 20px;border-radius:12px;cursor:pointer;border:0;transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn.p{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 8px 22px -8px rgba(224,32,42,.8)}
+  .btn.s{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)}
+  .btn.z{background:#0068ff;color:#fff}
+  .btn.fb{background:#1877f2;color:#fff}
+  .hero-card{background:linear-gradient(160deg,var(--card),#0c1322);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .hero-card h3{font-size:15px;color:var(--amber);margin-bottom:14px}
+  .hero-card ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .hero-card li{display:flex;gap:10px;font-size:14.5px;color:var(--dim)}
+  .hero-card li b{color:var(--txt);font-weight:700}
+  .chk{color:var(--green);font-weight:900;flex-shrink:0}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:24px;font-weight:900;color:var(--amber)}
+  .stat span{font-size:12px;color:var(--mute)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.18s}
+  .card:hover{border-color:rgba(255,179,64,.35);transform:translateY(-3px)}
+  .ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+  .i1{background:linear-gradient(160deg,#38bdf8,#0369a1)}.i2{background:linear-gradient(160deg,#a78bfa,#6d28d9)}
+  .i3{background:linear-gradient(160deg,#fb923c,#dc2626)}.i4{background:linear-gradient(160deg,#4ade80,#16a34a)}
+  .i5{background:linear-gradient(160deg,#f472b6,#be185d)}.i6{background:linear-gradient(160deg,#facc15,#d97706)}
+  .card h3{font-size:17px;margin-bottom:7px}
+  .card p{font-size:14px;color:var(--dim)}
+
+  /* featured products */
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+  .prod:hover{border-color:rgba(255,179,64,.4);transform:translateY(-3px)}
+  .prod .pimg{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#1a2740,#0c1322)}
+  .prod .pb{padding:18px;flex:1;display:flex;flex-direction:column}
+  .prod .ptag{font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px}
+  .prod h3{font-size:16px;margin:5px 0 7px}
+  .prod p{font-size:13.5px;color:var(--dim);flex:1}
+  .prod .pr{margin-top:12px;display:flex;align-items:center;gap:10px}
+  .prod .price{font-size:19px;font-weight:900;color:var(--amber)}
+  .prod .old{font-size:13px;color:var(--mute);text-decoration:line-through}
+  .seeall{text-align:center;margin-top:28px}
+
+  /* policy */
+  #chinhsach{background:var(--bg2)}
+  .pol{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  .pcard .pi{font-size:28px;margin-bottom:8px}
+  .pcard b{display:block;font-size:15px;margin-bottom:5px}
+  .pcard p{font-size:12.5px;color:var(--dim)}
+
+  /* services (small) */
+  .svc{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .svc h3{font-size:22px;margin-bottom:10px}
+  .svc .free{display:inline-block;background:var(--green);color:#063;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .svc p{color:var(--dim);margin-bottom:14px;font-size:14.5px}
+  .svc ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .svc li{display:flex;gap:9px;font-size:14px}
+  .svc .mock{background:#06101e;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:'Consolas',monospace;font-size:12px;color:var(--dim)}
+  .svc .mock .g{color:var(--green)}.svc .mock .b{color:var(--cyan)}
+
+  /* contact */
+  #lienhe{background:var(--bg2)}
+  .contact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+  .cbox .ci{font-size:28px;margin-bottom:9px}
+  .cbox b{display:block;font-size:15px;margin-bottom:4px}
+  .cbox a{color:var(--cyan);font-weight:700;font-size:14px;word-break:break-word}
+  .cbox p{font-size:12.5px;color:var(--mute)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mute);font-size:13px}
+  footer b{color:var(--red2)}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}.hero h1{font-size:32px}
+    .grid,.prods{grid-template-columns:1fr 1fr}.pol,.contact{grid-template-columns:1fr 1fr}
+    .svc{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+    .menu{display:none}.burger{display:block}
+    .menu.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:12px;border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:560px){.grid,.prods,.pol,.contact{grid-template-columns:1fr}.hero h1{font-size:27px}h2.sh{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <span class="logo">QP</span>
+      <b>QUYENPHUONG MOBILE<span>Gần 20 năm · Điện thoại · Laptop · Đồng hồ</span></b>
+    </a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#sanpham">Sản phẩm</a>
+      <a href="#visao">Vì sao chọn</a>
+      <a href="#chinhsach">Mua hàng</a>
+      <a href="#dichvu">Dịch vụ</a>
+      <a href="#lienhe">Liên hệ</a>
+      <a href="tel:0944653579" class="call-btn">📞 0944 653 579</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">⭐ Gần 20 năm tại Hà Nội · 42.000+ người theo dõi</span>
+      <h1>Điện thoại · Laptop · Đồng hồ · Phụ kiện — <em>máy mới & cũ, giá tốt, báo đúng tình trạng</em></h1>
+      <p>Hơn 20 năm trong nghề, Quyenphuong Mobile báo đúng tình trạng từng máy. Qua shop cầm máy test tận tay rồi mới trả tiền — bảo hành rõ ràng, uy tín lâu năm.</p>
+      <div class="cta">
+        <a href="tel:0944653579" class="btn p">📞 Gọi tư vấn</a>
+        <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem hàng mới (Facebook)</a>
+        <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>✅ Vì sao 42.000+ người theo dõi shop?</h3>
+      <ul>
+        <li><span class="chk">✓</span><span><b>Gần 20 năm</b> cùng một địa chỉ, một số điện thoại ở Hà Nội</span></li>
+        <li><span class="chk">✓</span><span><b>Báo đúng tình trạng</b> từng máy — không nói quá</span></li>
+        <li><span class="chk">✓</span><span><b>Test tận tay tại shop</b> rồi mới trả tiền</span></li>
+        <li><span class="chk">✓</span><span><b>Bảo hành rõ ràng</b>, hỗ trợ sau bán tận tình</span></li>
+        <li><span class="chk">✓</span><span><b>Đủ mặt hàng:</b> điện thoại, laptop, đồng hồ, phụ kiện</span></li>
+      </ul>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+        <div class="stat"><b>~20</b><span>năm kinh nghiệm</span></div>
+        <div class="stat"><b>42K+</b><span>người theo dõi</span></div>
+        <div class="stat"><b>Uy tín</b><span>test tận tay</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DANH MỤC SẢN PHẨM -->
+<section id="sanpham">
+  <div class="wrap">
+    <h2 class="sh">Mặt hàng <span class="accent">kinh doanh</span></h2>
+    <p class="sub">Đa dạng máy mới và máy cũ chọn lọc — tất cả đều được kiểm tra, báo đúng tình trạng trước khi giao.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic i1">📱</div>
+        <h3>Điện thoại</h3>
+        <p>iPhone, Samsung, Xiaomi, Oppo… máy mới & cũ chọn lọc, đã test kỹ.</p>
+      </div>
+      <div class="card">
+        <div class="ic i2">💻</div>
+        <h3>Laptop</h3>
+        <p>Laptop văn phòng, học tập, làm việc — giá hợp lý, kiểm tra kỹ trước khi giao.</p>
+      </div>
+      <div class="card">
+        <div class="ic i6">⌚</div>
+        <h3>Đồng hồ thông minh</h3>
+        <p>Smartwatch chính hãng & máy đẹp giá tốt, bảo hành rõ ràng.</p>
+      </div>
+      <div class="card">
+        <div class="ic i5">🎧</div>
+        <h3>Phụ kiện</h3>
+        <p>Pin, sạc, cáp, tai nghe, ốp lưng… phụ kiện cho điện thoại & laptop.</p>
+      </div>
+      <div class="card">
+        <div class="ic i3">🛠️</div>
+        <h3>Sửa chữa & cài đặt</h3>
+        <p>Thay pin, ép kính, cài đặt phần mềm, cứu dữ liệu, tối ưu máy.</p>
+      </div>
+      <div class="card">
+        <div class="ic i4">🔄</div>
+        <h3>Thu cũ · đổi mới</h3>
+        <p>Thu mua, lên đời máy — định giá đúng, nhanh gọn. Liên hệ để báo giá.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SẢN PHẨM NỔI BẬT -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sh">Sản phẩm <span class="accent">nổi bật</span></h2>
+    <p class="sub">Một vài máy đang có tại shop. Hàng về liên tục — xem đầy đủ & mới nhất trên Facebook của shop.</p>
+    <div class="prods">
+      <div class="prod">
+        <div class="pimg">⌚</div>
+        <div class="pb">
+          <span class="ptag">Đồng hồ · Zin 98–99%</span>
+          <h3>Xiaomi Watch S1 Active</h3>
+          <p>AMOLED 1.43", nghe gọi Bluetooth, GPS 2 băng tần, chống nước 5ATM, pin cả tuần. Kèm dock sạc zin + dây đeo.</p>
+          <div class="pr"><span class="price">800.000đ</span><span class="old">1.200.000đ</span></div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pimg">📱</div>
+        <div class="pb">
+          <span class="ptag">Điện thoại</span>
+          <h3>Điện thoại mới & cũ chọn lọc</h3>
+          <p>iPhone, Samsung, Xiaomi, Oppo… nhiều mức giá, báo đúng tình trạng từng máy. Liên hệ xem máy đang có.</p>
+          <div class="pr"><span class="price">Liên hệ</span></div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="pimg">💻</div>
+        <div class="pb">
+          <span class="ptag">Laptop</span>
+          <h3>Laptop giá tốt</h3>
+          <p>Máy văn phòng, học tập — kiểm tra kỹ, bảo hành rõ ràng. Liên hệ để được tư vấn cấu hình phù hợp.</p>
+          <div class="pr"><span class="price">Liên hệ</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="seeall">
+      <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem toàn bộ hàng mới trên Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- VÌ SAO CHỌN -->
+<section id="visao" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="sh">Vì sao chọn <span class="accent">Quyenphuong Mobile</span>?</h2>
+    <p class="sub">Shop nhỏ nhưng làm ăn tử tế, lâu dài — điều giữ chân khách gần 20 năm.</p>
+    <div class="grid">
+      <div class="card"><div class="ic i3">🏆</div><h3>Gần 20 năm uy tín</h3><p>Cùng một địa chỉ, một số điện thoại suốt gần 20 năm tại Hà Nội.</p></div>
+      <div class="card"><div class="ic i1">🔍</div><h3>Báo đúng tình trạng</h3><p>Máy cũ nói rõ cũ, lỗi gì nói lỗi đó — không "nổ" để bán cho được.</p></div>
+      <div class="card"><div class="ic i4">🤝</div><h3>Test tận tay</h3><p>Ở Hà Nội cứ qua shop cầm máy lên xem, test thoải mái rồi mới trả tiền.</p></div>
+      <div class="card"><div class="ic i2">🛡️</div><h3>Bảo hành rõ ràng</h3><p>Chính sách bảo hành/đổi trả minh bạch theo từng sản phẩm.</p></div>
+      <div class="card"><div class="ic i6">💬</div><h3>Hỗ trợ tận tình</h3><p>Tư vấn thật lòng, hỗ trợ sau bán qua điện thoại/Zalo/Facebook.</p></div>
+      <div class="card"><div class="ic i5">🚚</div><h3>Ship toàn quốc</h3><p>Khách tỉnh chuyển khoản, shop gửi hàng đi toàn quốc nhanh gọn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHÍNH SÁCH MUA HÀNG -->
+<section id="chinhsach">
+  <div class="wrap">
+    <h2 class="sh">Mua hàng <span class="accent">thế nào?</span></h2>
+    <p class="sub">Shop chuyên máy cũ giá sát nên <b>không ship COD</b>. Khách mới yên tâm — có 2 cách mua minh bạch:</p>
+    <div class="pol">
+      <div class="pcard"><div class="pi">🏠</div><b>Qua shop</b><p>Ở Hà Nội thì ghé shop, cầm máy test tận tay rồi mới trả tiền.</p></div>
+      <div class="pcard"><div class="pi">🏦</div><b>Chuyển khoản</b><p>Khách tỉnh chuyển khoản trước, shop quay video đóng gói & gửi hàng.</p></div>
+      <div class="pcard"><div class="pi">📦</div><b>Giao toàn quốc</b><p>Gửi qua đơn vị vận chuyển uy tín, có mã vận đơn theo dõi.</p></div>
+      <div class="pcard"><div class="pi">🛡️</div><b>Bảo hành</b><p>Lỗi do máy được bảo hành/đổi theo chính sách từng sản phẩm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DỊCH VỤ TẠI SHOP -->
+<section id="dichvu">
+  <div class="wrap">
+    <h2 class="sh">Dịch vụ <span class="accent">tại shop</span></h2>
+    <p class="sub">Ngoài mua bán, Quyenphuong Mobile nhận sửa chữa và hỗ trợ kỹ thuật cho khách.</p>
+    <div class="grid">
+      <div class="card"><div class="ic i1">🛠️</div><h3>Sửa chữa</h3><p>Thay pin, ép kính, sửa phần cứng — linh kiện tốt, bảo hành rõ ràng.</p></div>
+      <div class="card"><div class="ic i2">📲</div><h3>Cài đặt phần mềm</h3><p>Cài ứng dụng, nâng cấp, tối ưu máy, chuyển dữ liệu nhanh gọn.</p></div>
+      <div class="card"><div class="ic i4">💾</div><h3>Cứu dữ liệu</h3><p>Hỗ trợ sao lưu & phục hồi danh bạ, ảnh, dữ liệu quan trọng.</p></div>
+      <div class="card"><div class="ic i6">💬</div><h3>Hỗ trợ sau bán</h3><p>Tư vấn, hướng dẫn sử dụng tận tình qua điện thoại / Zalo / Facebook.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIÊN HỆ -->
+<section id="lienhe">
+  <div class="wrap">
+    <h2 class="sh">Liên hệ <span class="accent">Quyenphuong Mobile</span></h2>
+    <p class="sub">Ghé shop hoặc nhắn tin — tư vấn thật lòng, phản hồi nhanh.</p>
+    <div class="contact">
+      <div class="cbox"><div class="ci">📍</div><b>Địa chỉ</b><a href="https://maps.google.com/?q=Số 9 ngõ 130 Đốc Ngữ Hà Nội" target="_blank" rel="noopener">Số 9, ngõ 130 Đốc Ngữ, Ba Đình, Hà Nội</a><p>Đang mở cửa · ghé test tận tay</p></div>
+      <div class="cbox"><div class="ci">📞</div><b>Hotline / Zalo</b><a href="tel:0944653579">0944 653 579</a><p>Gọi hoặc nhắn Zalo</p></div>
+      <div class="cbox"><div class="ci">👍</div><b>Facebook</b><a href="https://www.facebook.com/Quyenphuong216" target="_blank" rel="noopener">facebook.com/Quyenphuong216</a><p>42.000+ người theo dõi</p></div>
+      <div class="cbox"><div class="ci">▶️</div><b>YouTube</b><a href="#" target="_blank" rel="noopener">Kênh của shop <span class="ph-note">thêm link</span></a><p>Video máy & hướng dẫn</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 <b>QUYENPHUONG MOBILE</b> · Điện thoại · Laptop · Đồng hồ · Phụ kiện · Số 9 ngõ 130 Đốc Ngữ, Hà Nội · 0944 653 579<br>
+    <span style="color:#4a5a70">Gần 20 năm uy tín — báo đúng tình trạng từng máy.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
