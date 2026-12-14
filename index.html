@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -187,22 +187,22 @@
       a.card:hover::after{opacity:1}
     </style>
     <div class="grid">
-      <a class="card" href="#sp-dienthoai">
+      <a class="card" href="#noibat" onclick="filterTo('dienthoai');return false;">
         <div class="ic i1">📱</div>
         <h3>Điện thoại</h3>
         <p>iPhone, Samsung, Xiaomi, Oppo… máy mới & cũ chọn lọc, đã test kỹ.</p>
       </a>
-      <a class="card" href="#noibat">
+      <a class="card" href="#noibat" onclick="filterTo('laptop');return false;">
         <div class="ic i2">💻</div>
         <h3>Laptop</h3>
         <p>Laptop văn phòng, học tập, làm việc — giá hợp lý, kiểm tra kỹ trước khi giao.</p>
       </a>
-      <a class="card" href="#sp-dongho">
+      <a class="card" href="#noibat" onclick="filterTo('dongho');return false;">
         <div class="ic i6">⌚</div>
         <h3>Đồng hồ thông minh</h3>
         <p>Smartwatch chính hãng & máy đẹp giá tốt, bảo hành rõ ràng.</p>
       </a>
-      <a class="card" href="#sp-phukien">
+      <a class="card" href="#noibat" onclick="filterTo('phukien');return false;">
         <div class="ic i5">🎧</div>
         <h3>Phụ kiện</h3>
         <p>Pin, sạc, cáp, tai nghe, ốp lưng… phụ kiện cho điện thoại & laptop.</p>
@@ -224,14 +224,48 @@
 <!-- SẢN PHẨM NỔI BẬT -->
 <section id="noibat" style="padding-top:0">
   <div class="wrap">
-    <h2 class="sh">Sản phẩm <span class="accent">nổi bật</span></h2>
-    <p class="sub">Combo bán chạy nhất shop + hàng về liên tục — xem đầy đủ & mới nhất trên Facebook.</p>
+    <h2 class="sh">Sản phẩm <span class="accent">đang bán</span></h2>
+    <p class="sub">Chọn danh mục để lọc — bấm vào sản phẩm để xem ảnh &amp; chi tiết. Hàng về liên tục, xem thêm trên Facebook.</p>
 
     <style>
-      .combo{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:26px}
+      /* filter bar */
+      .filterbar{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+      .fbtn{background:var(--card);border:1px solid var(--line);color:var(--dim);font-size:14px;font-weight:700;padding:9px 17px;border-radius:999px;cursor:pointer;transition:.15s}
+      .fbtn:hover{color:var(--txt);border-color:rgba(255,179,64,.45)}
+      .fbtn.active{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border-color:transparent;box-shadow:0 6px 16px -8px rgba(224,32,42,.8)}
+      /* product grid */
+      .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+      .scard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:.18s}
+      .scard:hover{border-color:rgba(255,179,64,.5);transform:translateY(-4px);box-shadow:0 18px 38px -24px rgba(0,0,0,.9)}
+      .scard-img{position:relative;aspect-ratio:1/1;background:#0c1322;overflow:hidden}
+      .scard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:.25s}
+      .scard:hover .scard-img img{transform:scale(1.06)}
+      .scard-tag{position:absolute;top:10px;left:10px;background:rgba(224,32,42,.95);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+      .scard-b{padding:13px 15px 15px;flex:1;display:flex;flex-direction:column}
+      .scard-cat{font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px}
+      .scard-b h4{font-size:15px;font-weight:800;margin:5px 0 6px;line-height:1.3}
+      .scard-teaser{font-size:12.5px;color:var(--dim);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+      .scard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+      .scard-foot .price{font-size:18px;font-weight:900;color:var(--amber)}
+      .scard-foot .old{font-size:12px;color:var(--mute);text-decoration:line-through;margin-left:6px}
+      .scard-cta{font-size:12px;font-weight:700;color:var(--cyan);white-space:nowrap}
+      .noprod{text-align:center;color:var(--dim);padding:34px 10px}
+      @media(max-width:900px){.shop-grid{grid-template-columns:repeat(3,1fr)}}
+      @media(max-width:680px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:380px){.shop-grid{grid-template-columns:1fr}}
+      /* detail modal */
+      .modal[hidden]{display:none}
+      .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+      .modal-ov{position:absolute;inset:0;background:rgba(3,7,14,.8);backdrop-filter:blur(4px)}
+      .modal-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.95)}
+      .modal-x{position:absolute;top:12px;right:14px;z-index:2;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;transition:.15s}
+      .modal-x:hover{background:var(--red)}
+      .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px}
+      @media(max-width:760px){.modal-grid{grid-template-columns:1fr;padding:20px}}
+      /* gallery + info (used inside modal) */
       .combo-gallery>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:#0c1322;display:block}
       .combo-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-      .combo-thumbs img{width:60px;height:60px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent;opacity:.8;transition:.15s}
+      .combo-thumbs img{width:56px;height:56px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent;opacity:.8;transition:.15s}
       .combo-thumbs img:hover{border-color:var(--amber);opacity:1}
       .combo-info .hot{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
       .combo-info h3{font-size:21px;margin-bottom:10px;line-height:1.25}
@@ -241,198 +275,41 @@
       .combo-info ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
       .combo-info li{font-size:13.5px;color:var(--dim)}
       .combo-info .note{font-size:12px;color:var(--mute);background:rgba(255,179,64,.08);border-radius:8px;padding:9px 11px;margin-bottom:16px}
-      @media(max-width:760px){.combo{grid-template-columns:1fr}}
     </style>
-    <div class="combo" id="sp-phukien">
-      <div class="combo-gallery">
-        <img id="comboMain" src="combo-sac-1.webp" alt="Combo sạc AUKEY 30W và cáp Anker 240W">
-        <div class="combo-thumbs">
-          <img src="combo-sac-1.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Combo sạc">
-          <img src="combo-sac-2.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Củ AUKEY 30W cổng USB-C">
-          <img src="combo-sac-3.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Chân cắm củ sạc">
-          <img src="combo-sac-4.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Thông số củ sạc 30W PD">
-          <img src="combo-sac-5.webp" onclick="document.getElementById('comboMain').src=this.src" alt="Cáp Anker 240W bọc dù">
-        </div>
-      </div>
-      <div class="combo-info">
-        <span class="hot">🔥 Combo bán chạy · Free ship</span>
-        <h3>Combo sạc nhanh: Củ AUKEY 30W + Cáp Anker 240W</h3>
-        <div class="combo-price"><span class="price">180.000đ</span><span class="ship">🚚 Free ship toàn quốc</span></div>
-        <ul>
-          <li>⚡ <b>Củ AUKEY Minima 30W (PW0040)</b> — hàng nội địa Nhật (au/KDDI), PD 3.0 + PPS, nhỏ như củ 20W Apple</li>
-          <li>📲 Có <b>PPS</b> → Samsung nhận đúng "Sạc siêu nhanh" 25W (nhiều củ rẻ không có)</li>
-          <li>🔗 <b>Cáp Anker USB-C 240W</b> bọc dù, dài 1m5, chip E-Marker, đầu bọc kim loại</li>
-          <li>📱 Sạc nhanh iPhone 8→17, Samsung 25W, Pixel, iPad, MacBook Air M1/M2, Switch…</li>
-          <li>🛡️ Chuẩn an toàn Nhật: FCC · ETL · RoHS · cách điện 2 lớp. Chân dẹt gập gọn</li>
-          <li>✅ Bảo hành 3 tháng, lỗi đổi mới</li>
-        </ul>
-        <p class="note">⚠️ Xiaomi/Oppo/Vivo/Realme/OnePlus: vẫn sạc nhanh chuẩn PD nhưng không lên sạc siêu nhanh riêng của hãng. Laptop cần từ 45W trở lên thì cần đổi củ to hơn (cáp vẫn dùng tốt).</p>
-        <div class="cta">
-          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
-          <a href="https://www.facebook.com/share/p/1ADBaxttvc/" class="btn fb" target="_blank" rel="noopener">👍 Xem bài sản phẩm trên Facebook</a>
+
+    <div class="filterbar" id="filterbar">
+      <button class="fbtn active" data-cat="all">Tất cả</button>
+      <button class="fbtn" data-cat="dienthoai">📱 Điện thoại</button>
+      <button class="fbtn" data-cat="dongho">⌚ Đồng hồ</button>
+      <button class="fbtn" data-cat="phukien">🎧 Phụ kiện</button>
+      <button class="fbtn" data-cat="laptop">💻 Laptop</button>
+    </div>
+
+    <div class="shop-grid" id="prodGrid"></div>
+    <p class="noprod" id="noProd" hidden>Danh mục này đang cập nhật thêm — xem hàng mới nhất trên Facebook nhé! 👇</p>
+
+    <!-- popup chi tiết sản phẩm -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-ov" onclick="closeModal()"></div>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <button class="modal-x" onclick="closeModal()" aria-label="Đóng">×</button>
+        <div class="modal-grid">
+          <div class="combo-gallery">
+            <img id="mMain" src="" alt="">
+            <div class="combo-thumbs" id="mThumbs"></div>
+          </div>
+          <div class="combo-info">
+            <span class="hot" id="mBadge"></span>
+            <h3 id="mName"></h3>
+            <div class="combo-price"><span class="price" id="mPrice"></span><span class="ship" id="mShip"></span></div>
+            <ul id="mBullets"></ul>
+            <p class="note" id="mNote"></p>
+            <div class="cta" id="mCta"></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="combo" id="sp-dienthoai">
-      <div class="combo-gallery">
-        <img id="xcoverMain" src="xcover-1.jpg" alt="Samsung Galaxy Xcover Pro bản quốc tế">
-        <div class="combo-thumbs">
-          <img src="xcover-1.jpg" onclick="document.getElementById('xcoverMain').src=this.src" alt="Xcover Pro màn hình bật">
-          <img src="xcover-2.jpg" onclick="document.getElementById('xcoverMain').src=this.src" alt="Mặt lưng Samsung Xcover Pro, nút SOS">
-          <img src="xcover-3.jpg" onclick="document.getElementById('xcoverMain').src=this.src" alt="Cụm camera Xcover Pro">
-          <img src="xcover-4.jpg" onclick="document.getElementById('xcoverMain').src=this.src" alt="Cạnh máy, giắc tai nghe 3.5mm">
-        </div>
-      </div>
-      <div class="combo-info">
-        <span class="hot">🛡️ Máy bền chuẩn quân đội · Zin 99%</span>
-        <h3>Samsung Galaxy Xcover Pro — bản quốc tế, nồi đồng cối đá</h3>
-        <div class="combo-price"><span class="price">1.900.000đ</span><span class="ship">🚚 Ship toàn quốc</span></div>
-        <ul>
-          <li>🛡️ <b>Chuẩn quân đội Mỹ MIL-STD-810G + IP68</b> — chịu va đập, chịu nước, rơi 1.5m vẫn ổn</li>
-          <li>🔋 <b>Pin 4050mAh tháo rời được</b> — pin chai thì thay mới, không lo</li>
-          <li>📱 Màn 6.3" Full HD+, Gorilla Glass 5 · Exynos 9611 · RAM 4GB/64GB + khe thẻ nhớ riêng</li>
-          <li>🧤 Tay ướt / đeo găng vẫn bấm được màn hình · 2 nút chức năng tự cài (đèn pin, camera…)</li>
-          <li>📶 2 SIM 2 sóng · NFC quét CCCD gắn chip · <b>VoLTE Viettel tự lên, không cần fix</b></li>
-          <li>🤖 Android 14 tiếng Việt — đủ Google, cài app ngân hàng & VNeID bình thường · vân tay cạnh bên</li>
-          <li>✅ Bản quốc tế châu Âu, ROM gốc — không khóa mạng, không app rác</li>
-          <li>🔒 Cam kết máy zin, chưa thay vỏ — phát hiện dựng/thay vỏ đền tiền mặt · BH 3 tháng</li>
-        </ul>
-        <p class="note">📦 Máy đẹp 99%, zin nguyên bản, máy trần không kèm phụ kiện. Hợp làm máy cho bố mẹ, thợ, shipper, anh em công trình hoặc máy phụ siêu bền.</p>
-        <div class="cta">
-          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
-          <a href="https://www.facebook.com/share/p/1ATamuXedm/" class="btn fb" target="_blank" rel="noopener">👍 Xem bài sản phẩm trên Facebook</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="combo" id="sp-dienthoai2">
-      <div class="combo-gallery">
-        <img id="xcover5Main" src="xcover5-1.webp" alt="Samsung Galaxy Xcover 5 bản quốc tế">
-        <div class="combo-thumbs">
-          <img src="xcover5-1.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Xcover 5 màn hình bật">
-          <img src="xcover5-2.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Mặt lưng Samsung Xcover 5">
-          <img src="xcover5-3.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Pin tháo rời được, khe SIM &amp; thẻ nhớ">
-          <img src="xcover5-4.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Phím XCover đỏ bên cạnh">
-          <img src="xcover5-5.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Cạnh phím của Xcover 5">
-          <img src="xcover5-6.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Cổng sạc USB-C, chân sạc pogo">
-          <img src="xcover5-7.webp" onclick="document.getElementById('xcover5Main').src=this.src" alt="Jack tai nghe 3.5mm">
-        </div>
-      </div>
-      <div class="combo-info">
-        <span class="hot">🛡️ Zin all · Đẹp 99% · Bản quốc tế</span>
-        <h3>Samsung Galaxy Xcover 5 — bền bỉ, pin tháo rời, chống nước IP68</h3>
-        <div class="combo-price"><span class="price">1.500.000đ</span><span class="ship">🚚 Ship toàn quốc</span></div>
-        <ul>
-          <li>🛡️ <b>Chuẩn quân đội MIL-STD-810H + IP68</b> — chống nước, chống bụi, rơi rớt thoải mái</li>
-          <li>🔋 <b>Pin 3000mAh tháo rời được</b> — mua thêm 1 viên bỏ túi đi cả ngày; pin chai tự thay khỏi ra tiệm · sạc nhanh 15W Type-C</li>
-          <li>📱 Màn 5.3" HD+ · bấm được khi tay ướt / đeo găng · Exynos 850 8 nhân · RAM 4GB/64GB + khe microSD</li>
-          <li>📶 2 SIM vật lý, sóng đầy đủ ở VN · <b>Viettel bật VoLTE</b> · có NFC</li>
-          <li>🤖 Android 14 tiếng Việt — VNeID &amp; app ngân hàng cài dùng bình thường, không hạn chế</li>
-          <li>🔘 Phím XCover riêng (đèn pin / gọi nhanh / bộ đàm) · vân tay ở nút nguồn · jack 3.5mm · camera sau 16MP</li>
-          <li>✅ Zin all, rom gốc, chưa root · bản quốc tế xịn, máy đẹp 99%, pin tốt · BH 3 tháng, lỗi đổi máy mới</li>
-          <li>🔥 <b>Cam kết: phát hiện máy dựng — tặng 10 TRIỆU</b></li>
-        </ul>
-        <p class="note">⚠️ Máy thiên về độ bền, không thiên hiệu năng — màn HD+ không nét bằng flagship, chơi game nặng/quay chụp nghiêm túc không hợp. Nghe gọi, Zalo, Facebook, ngân hàng, bản đồ thì ngon. Hợp thợ, shipper, lái xe, đi rừng biển, bố mẹ lớn tuổi, hoặc máy phụ bền.</p>
-        <div class="cta">
-          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
-          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem thêm trên Facebook</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="combo" id="sp-blackberry">
-      <div class="combo-gallery">
-        <img id="z30Main" src="z30-1.webp" alt="BlackBerry Z30 màn hình chính BB10">
-        <div class="combo-thumbs">
-          <img src="z30-1.webp" onclick="document.getElementById('z30Main').src=this.src" alt="Màn hình chính BlackBerry Z30">
-          <img src="z30-2.webp" onclick="document.getElementById('z30Main').src=this.src" alt="BlackBerry Z30 đang phát nhạc">
-          <img src="z30-3.webp" onclick="document.getElementById('z30Main').src=this.src" alt="Mặt lưng vân carbon BlackBerry Z30">
-          <img src="z30-4.webp" onclick="document.getElementById('z30Main').src=this.src" alt="Thông số Z30: 5.0 inch Super AMOLED, pin 2880mAh">
-          <img src="z30-5.webp" onclick="document.getElementById('z30Main').src=this.src" alt="Các ứng dụng trên Z30: Zalo10, Viettel Plus">
-          <img src="z30-6.webp" onclick="document.getElementById('z30Main').src=this.src" alt="Cạnh dưới BlackBerry Z30">
-        </div>
-      </div>
-      <div class="combo-info">
-        <span class="hot">🖤 Zin đẹp 99% · Hàng sưu tầm &amp; máy phụ</span>
-        <h3>BlackBerry Z30 — "Dâu đen" huyền thoại, dùng ngon ở Việt Nam</h3>
-        <div class="combo-price"><span class="price">800.000đ</span><span class="ship">🚚 Ship toàn quốc · BH 1 tháng</span></div>
-        <ul>
-          <li>🖤 Máy zin đẹp 99%, ngoại hình như mới — thiết kế mỏng, mặt lưng vân carbon sang trọng</li>
-          <li>📱 Màn 5.0" HD Super AMOLED · hệ điều hành BlackBerry 10 vuốt mượt, đèn LED báo tin nhắn "huyền thoại"</li>
-          <li>📶 Chạy full SIM ở VN · <b>Viettel nghe gọi bình thường, có VoLTE</b></li>
-          <li>💬 Cài sẵn <b>Zalo, YouTube</b> — nhận máy là dùng được luôn, không cần cài thêm</li>
-          <li>🔋 Pin 2880mAh · bàn phím ảo gõ nhạy · hợp nghe gọi, nhắn tin, nghe nhạc, lướt nhẹ</li>
-          <li>🎯 Hợp: anh em hoài cổ &amp; fan BlackBerry, người sưu tầm máy độc lạ, hoặc tìm máy phụ "cai nghiện" mạng xã hội mà vẫn đủ liên lạc</li>
-          <li>🎁 Làm quà tặng cho người từng mê "Dâu đen" — món quà vừa độc vừa ý nghĩa</li>
-        </ul>
-        <p class="note">💡 Máy mang giá trị hoài cổ &amp; sưu tầm, không phải máy hiệu năng cao. Dùng nghe gọi, nhắn tin, Zalo, nghe nhạc, YouTube nhẹ nhàng thì ổn định. Số lượng có hạn, máy đẹp ngày càng hiếm.</p>
-        <div class="cta">
-          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
-          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem thêm trên Facebook</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="combo" id="sp-dongho">
-      <div class="combo-gallery">
-        <img id="watchMain" src="watch-1.webp" alt="Xiaomi Watch S1 Active màu trắng Moon White">
-        <div class="combo-thumbs">
-          <img src="watch-1.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch S1 Active mặt trước">
-          <img src="watch-2.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch đeo trên tay">
-          <img src="watch-3.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Đồng hồ kết nối app Mi Fitness">
-          <img src="watch-4.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Xiaomi Watch cầm trên tay">
-          <img src="watch-5.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Cạnh đồng hồ, nút HOME">
-          <img src="watch-6.webp" onclick="document.getElementById('watchMain').src=this.src" alt="Mặt lưng cảm biến đồng hồ">
-        </div>
-      </div>
-      <div class="combo-info">
-        <span class="hot">⌚ Zin 98% · Màu Moon White · Chỉ 800K</span>
-        <h3>Xiaomi Watch S1 Active — đẹp, pin trâu, nghe gọi + GPS</h3>
-        <div class="combo-price"><span class="price">800.000đ</span><span class="ship" style="text-decoration:line-through;color:var(--mute);font-weight:600">1.200.000đ</span></div>
-        <ul>
-          <li>🔋 <b>Pin trâu 5–12 ngày</b> — cả tuần mới phải sạc một lần</li>
-          <li>📞 <b>Nghe gọi trực tiếp trên đồng hồ</b> (có loa + mic) — điện thoại để trong túi vẫn nghe gọi</li>
-          <li>🛰️ <b>GPS độc lập</b> — chạy bộ, đạp xe không cần mang điện thoại vẫn ghi đủ lộ trình</li>
-          <li>🌈 Màn AMOLED màu tươi, đen sâu, ra nắng vẫn nhìn rõ</li>
-          <li>🎵 Bộ nhớ 4GB chép nhạc, kết nối tai nghe/loa Bluetooth nghe offline</li>
-          <li>❤️ Nhịp tim, SpO2, theo dõi giấc ngủ, đếm bước · nhiều chế độ thể thao (chạy, đạp, bơi, gym…)</li>
-          <li>📲 Nhận thông báo cuộc gọi, tin nhắn, Zalo, Facebook · app Mi Fitness đồng bộ tốt</li>
-          <li>✅ Ngoại hình 98%, zin all chưa sửa · kèm dây silicon + dock sạc · BH 1 tháng</li>
-        </ul>
-        <p class="note">💠 Viền thép bạc, màu trắng Moon White — đeo đi làm hay đi chơi đều hợp. Dưới 1 triệu mà đủ AMOLED, nghe gọi, GPS riêng, nhạc offline và pin cả tuần thì khó tìm con nào ngon hơn. Số lượng có hạn.</p>
-        <div class="cta">
-          <a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo: 0944 653 579</a>
-          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem thêm trên Facebook</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="prods">
-      <div class="prod">
-        <div class="pimg">📱</div>
-        <div class="pb">
-          <span class="ptag">Điện thoại</span>
-          <h3>Điện thoại mới & cũ chọn lọc</h3>
-          <p>iPhone, Samsung, Xiaomi, Oppo… nhiều mức giá, báo đúng tình trạng từng máy. Liên hệ xem máy đang có.</p>
-          <div class="pr"><span class="price">Liên hệ</span></div>
-        </div>
-      </div>
-      <div class="prod">
-        <div class="pimg">💻</div>
-        <div class="pb">
-          <span class="ptag">Laptop</span>
-          <h3>Laptop giá tốt</h3>
-          <p>Máy văn phòng, học tập — kiểm tra kỹ, bảo hành rõ ràng. Liên hệ để được tư vấn cấu hình phù hợp.</p>
-          <div class="pr"><span class="price">Liên hệ</span></div>
-        </div>
-      </div>
-    </div>
     <div class="seeall">
       <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Xem toàn bộ hàng mới trên Facebook</a>
     </div>
@@ -506,6 +383,156 @@
 
 <script>
   document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+  /* ====== DỮ LIỆU SẢN PHẨM — thêm sản phẩm mới chỉ cần copy 1 khối { } vào mảng này ====== */
+  const CATLABEL={dienthoai:'Điện thoại',dongho:'Đồng hồ',phukien:'Phụ kiện',laptop:'Laptop'};
+  const PRODUCTS=[
+    {
+      cat:'dienthoai', tag:'🖤 Zin 99%',
+      name:'BlackBerry Z30 — "Dâu đen" huyền thoại',
+      badge:'🖤 Zin đẹp 99% · Hàng sưu tầm & máy phụ',
+      price:'800.000đ', old:'', ship:'🚚 Ship toàn quốc · BH 1 tháng',
+      teaser:'"Dâu đen" huyền thoại, màn 5.0" AMOLED, chạy full SIM VN + Viettel VoLTE, cài sẵn Zalo & YouTube.',
+      imgs:['z30-1.webp','z30-2.webp','z30-3.webp','z30-4.webp','z30-5.webp','z30-6.webp'],
+      bullets:[
+        '🖤 Máy zin đẹp 99%, ngoại hình như mới — thiết kế mỏng, mặt lưng vân carbon sang trọng',
+        '📱 Màn 5.0" HD Super AMOLED · hệ điều hành BlackBerry 10 vuốt mượt, đèn LED báo tin nhắn "huyền thoại"',
+        '📶 Chạy full SIM ở VN · <b>Viettel nghe gọi bình thường, có VoLTE</b>',
+        '💬 Cài sẵn <b>Zalo, YouTube</b> — nhận máy là dùng được luôn, không cần cài thêm',
+        '🔋 Pin 2880mAh · bàn phím ảo gõ nhạy · hợp nghe gọi, nhắn tin, nghe nhạc, lướt nhẹ',
+        '🎯 Hợp: anh em hoài cổ & fan BlackBerry, người sưu tầm máy độc lạ, hoặc tìm máy phụ "cai nghiện" mạng xã hội mà vẫn đủ liên lạc',
+        '🎁 Làm quà tặng cho người từng mê "Dâu đen" — món quà vừa độc vừa ý nghĩa'
+      ],
+      note:'💡 Máy mang giá trị hoài cổ & sưu tầm, không phải máy hiệu năng cao. Dùng nghe gọi, nhắn tin, Zalo, nghe nhạc, YouTube nhẹ nhàng thì ổn định. Số lượng có hạn, máy đẹp ngày càng hiếm.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'dienthoai', tag:'🛡️ Bền bỉ',
+      name:'Samsung Galaxy Xcover 5 — chống nước IP68',
+      badge:'🛡️ Zin all · Đẹp 99% · Bản quốc tế',
+      price:'1.500.000đ', old:'', ship:'🚚 Ship toàn quốc',
+      teaser:'Chuẩn quân đội MIL-STD-810H + IP68, pin tháo rời, Android 14, Viettel VoLTE. Zin all, đẹp 99%.',
+      imgs:['xcover5-1.webp','xcover5-2.webp','xcover5-3.webp','xcover5-4.webp','xcover5-5.webp','xcover5-6.webp','xcover5-7.webp'],
+      bullets:[
+        '🛡️ <b>Chuẩn quân đội MIL-STD-810H + IP68</b> — chống nước, chống bụi, rơi rớt thoải mái',
+        '🔋 <b>Pin 3000mAh tháo rời được</b> — mua thêm 1 viên bỏ túi đi cả ngày; pin chai tự thay khỏi ra tiệm · sạc nhanh 15W Type-C',
+        '📱 Màn 5.3" HD+ · bấm được khi tay ướt / đeo găng · Exynos 850 8 nhân · RAM 4GB/64GB + khe microSD',
+        '📶 2 SIM vật lý, sóng đầy đủ ở VN · <b>Viettel bật VoLTE</b> · có NFC',
+        '🤖 Android 14 tiếng Việt — VNeID & app ngân hàng cài dùng bình thường, không hạn chế',
+        '🔘 Phím XCover riêng (đèn pin / gọi nhanh / bộ đàm) · vân tay ở nút nguồn · jack 3.5mm · camera sau 16MP',
+        '✅ Zin all, rom gốc, chưa root · bản quốc tế xịn, máy đẹp 99%, pin tốt · BH 3 tháng, lỗi đổi máy mới',
+        '🔥 <b>Cam kết: phát hiện máy dựng — tặng 10 TRIỆU</b>'
+      ],
+      note:'⚠️ Máy thiên về độ bền, không thiên hiệu năng — màn HD+ không nét bằng flagship, chơi game nặng/quay chụp nghiêm túc không hợp. Nghe gọi, Zalo, Facebook, ngân hàng, bản đồ thì ngon. Hợp thợ, shipper, lái xe, đi rừng biển, bố mẹ lớn tuổi, hoặc máy phụ bền.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'dienthoai', tag:'🛡️ Zin 99%',
+      name:'Samsung Galaxy Xcover Pro — bản quốc tế',
+      badge:'🛡️ Máy bền chuẩn quân đội · Zin 99%',
+      price:'1.900.000đ', old:'', ship:'🚚 Ship toàn quốc',
+      teaser:'Bền chuẩn quân đội MIL-STD-810G + IP68, pin 4050mAh tháo rời, VoLTE Viettel tự lên. Bản quốc tế zin 99%.',
+      imgs:['xcover-1.jpg','xcover-2.jpg','xcover-3.jpg','xcover-4.jpg'],
+      bullets:[
+        '🛡️ <b>Chuẩn quân đội Mỹ MIL-STD-810G + IP68</b> — chịu va đập, chịu nước, rơi 1.5m vẫn ổn',
+        '🔋 <b>Pin 4050mAh tháo rời được</b> — pin chai thì thay mới, không lo',
+        '📱 Màn 6.3" Full HD+, Gorilla Glass 5 · Exynos 9611 · RAM 4GB/64GB + khe thẻ nhớ riêng',
+        '🧤 Tay ướt / đeo găng vẫn bấm được màn hình · 2 nút chức năng tự cài (đèn pin, camera…)',
+        '📶 2 SIM 2 sóng · NFC quét CCCD gắn chip · <b>VoLTE Viettel tự lên, không cần fix</b>',
+        '🤖 Android 14 tiếng Việt — đủ Google, cài app ngân hàng & VNeID bình thường · vân tay cạnh bên',
+        '✅ Bản quốc tế châu Âu, ROM gốc — không khóa mạng, không app rác',
+        '🔒 Cam kết máy zin, chưa thay vỏ — phát hiện dựng/thay vỏ đền tiền mặt · BH 3 tháng'
+      ],
+      note:'📦 Máy đẹp 99%, zin nguyên bản, máy trần không kèm phụ kiện. Hợp làm máy cho bố mẹ, thợ, shipper, anh em công trình hoặc máy phụ siêu bền.',
+      fb:'https://www.facebook.com/share/p/1ATamuXedm/'
+    },
+    {
+      cat:'dongho', tag:'⌚ Giảm 400K',
+      name:'Xiaomi Watch S1 Active — nghe gọi + GPS',
+      badge:'⌚ Zin 98% · Màu Moon White · Chỉ 800K',
+      price:'800.000đ', old:'1.200.000đ', ship:'🚚 Ship toàn quốc',
+      teaser:'Pin 5–12 ngày, nghe gọi ngay trên đồng hồ, GPS độc lập, màn AMOLED. Zin 98%, kèm dây + dock sạc.',
+      imgs:['watch-1.webp','watch-2.webp','watch-3.webp','watch-4.webp','watch-5.webp','watch-6.webp'],
+      bullets:[
+        '🔋 <b>Pin trâu 5–12 ngày</b> — cả tuần mới phải sạc một lần',
+        '📞 <b>Nghe gọi trực tiếp trên đồng hồ</b> (có loa + mic) — điện thoại để trong túi vẫn nghe gọi',
+        '🛰️ <b>GPS độc lập</b> — chạy bộ, đạp xe không cần mang điện thoại vẫn ghi đủ lộ trình',
+        '🌈 Màn AMOLED màu tươi, đen sâu, ra nắng vẫn nhìn rõ',
+        '🎵 Bộ nhớ 4GB chép nhạc, kết nối tai nghe/loa Bluetooth nghe offline',
+        '❤️ Nhịp tim, SpO2, theo dõi giấc ngủ, đếm bước · nhiều chế độ thể thao (chạy, đạp, bơi, gym…)',
+        '📲 Nhận thông báo cuộc gọi, tin nhắn, Zalo, Facebook · app Mi Fitness đồng bộ tốt',
+        '✅ Ngoại hình 98%, zin all chưa sửa · kèm dây silicon + dock sạc · BH 1 tháng'
+      ],
+      note:'💠 Viền thép bạc, màu trắng Moon White — đeo đi làm hay đi chơi đều hợp. Dưới 1 triệu mà đủ AMOLED, nghe gọi, GPS riêng, nhạc offline và pin cả tuần thì khó tìm con nào ngon hơn. Số lượng có hạn.',
+      fb:'https://www.facebook.com/Quyenphuong216'
+    },
+    {
+      cat:'phukien', tag:'🔥 Free ship',
+      name:'Combo sạc nhanh: AUKEY 30W + cáp Anker 240W',
+      badge:'🔥 Combo bán chạy · Free ship',
+      price:'180.000đ', old:'', ship:'🚚 Free ship toàn quốc',
+      teaser:'Củ AUKEY 30W (PD 3.0 + PPS) + cáp Anker 240W bọc dù. Sạc nhanh iPhone, Samsung 25W, MacBook Air…',
+      imgs:['combo-sac-1.webp','combo-sac-2.webp','combo-sac-3.webp','combo-sac-4.webp','combo-sac-5.webp'],
+      bullets:[
+        '⚡ <b>Củ AUKEY Minima 30W (PW0040)</b> — hàng nội địa Nhật (au/KDDI), PD 3.0 + PPS, nhỏ như củ 20W Apple',
+        '📲 Có <b>PPS</b> → Samsung nhận đúng "Sạc siêu nhanh" 25W (nhiều củ rẻ không có)',
+        '🔗 <b>Cáp Anker USB-C 240W</b> bọc dù, dài 1m5, chip E-Marker, đầu bọc kim loại',
+        '📱 Sạc nhanh iPhone 8→17, Samsung 25W, Pixel, iPad, MacBook Air M1/M2, Switch…',
+        '🛡️ Chuẩn an toàn Nhật: FCC · ETL · RoHS · cách điện 2 lớp. Chân dẹt gập gọn',
+        '✅ Bảo hành 3 tháng, lỗi đổi mới'
+      ],
+      note:'⚠️ Xiaomi/Oppo/Vivo/Realme/OnePlus: vẫn sạc nhanh chuẩn PD nhưng không lên sạc siêu nhanh riêng của hãng. Laptop cần từ 45W trở lên thì cần đổi củ to hơn (cáp vẫn dùng tốt).',
+      fb:'https://www.facebook.com/share/p/1ADBaxttvc/'
+    }
+  ];
+
+  let curCat='all';
+  function esc(s){return String(s).replace(/"/g,'&quot;');}
+  function renderGrid(){
+    const g=document.getElementById('prodGrid');
+    const list=[];
+    PRODUCTS.forEach((p,i)=>{ if(curCat==='all'||p.cat===curCat) list.push([p,i]); });
+    g.innerHTML=list.map(([p,i])=>{
+      const old=p.old?`<span class="old">${p.old}</span>`:'';
+      return `<article class="scard" onclick="openModal(${i})">
+        <div class="scard-img"><img src="${p.imgs[0]}" loading="lazy" alt="${esc(p.name)}"><span class="scard-tag">${p.tag}</span></div>
+        <div class="scard-b">
+          <span class="scard-cat">${CATLABEL[p.cat]||''}</span>
+          <h4>${p.name}</h4>
+          <p class="scard-teaser">${p.teaser}</p>
+          <div class="scard-foot"><span><span class="price">${p.price}</span>${old}</span><span class="scard-cta">Chi tiết →</span></div>
+        </div>
+      </article>`;
+    }).join('');
+    document.getElementById('noProd').hidden = list.length>0;
+  }
+  function setCat(cat){
+    curCat=cat;
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active', b.dataset.cat===cat));
+    renderGrid();
+  }
+  function filterTo(cat){ setCat(cat); document.getElementById('noibat').scrollIntoView({behavior:'smooth'}); }
+  function openModal(i){
+    const p=PRODUCTS[i];
+    const mm=document.getElementById('mMain'); mm.src=p.imgs[0]; mm.alt=p.name;
+    document.getElementById('mThumbs').innerHTML=p.imgs.map(s=>`<img src="${s}" onclick="document.getElementById('mMain').src=this.src" alt="">`).join('');
+    document.getElementById('mBadge').textContent=p.badge;
+    document.getElementById('mName').textContent=p.name;
+    document.getElementById('mPrice').textContent=p.price;
+    document.getElementById('mShip').innerHTML=p.ship + (p.old?` · <span style="text-decoration:line-through;color:var(--mute)">${p.old}</span>`:'');
+    document.getElementById('mBullets').innerHTML=p.bullets.map(b=>`<li>${b}</li>`).join('');
+    const note=document.getElementById('mNote'); note.innerHTML=p.note||''; note.style.display=p.note?'':'none';
+    document.getElementById('mCta').innerHTML=
+      `<a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>`+
+      `<a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>`+
+      `<a href="${p.fb}" class="btn fb" target="_blank" rel="noopener">👍 Facebook</a>`;
+    const m=document.getElementById('modal'); m.hidden=false; document.body.style.overflow='hidden';
+    m.querySelector('.modal-box').scrollTop=0;
+  }
+  function closeModal(){document.getElementById('modal').hidden=true;document.body.style.overflow='';}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));
+  renderGrid();
 </script>
 </body>
 </html>
