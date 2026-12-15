@@ -49,6 +49,12 @@
   .btn.s{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)}
   .btn.z{background:#0068ff;color:#fff}
   .btn.fb{background:#1877f2;color:#fff}
+  .btn.sh{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--line)}
+  .btn.sh:hover{background:rgba(255,255,255,.14)}
+  .share-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;width:100%}
+  .share-row .btn{font-size:14px;padding:10px 14px}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#16a34a;color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;z-index:200;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px -10px rgba(0,0,0,.8)}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   .hero-card{background:linear-gradient(160deg,var(--card),#0c1322);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
   .hero-card h3{font-size:15px;color:var(--amber);margin-bottom:14px}
   .hero-card ul{list-style:none;display:flex;flex-direction:column;gap:11px}
@@ -862,14 +868,63 @@
     document.getElementById('mCta').innerHTML=
       `<a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>`+
       `<a href="https://m.me/Quyenphuong216" class="btn z" target="_blank" rel="noopener">💬 Nhắn tin Facebook</a>`+
-      `<a href="${p.fb}" class="btn fb" target="_blank" rel="noopener">👍 Xem Facebook</a>`;
+      `<a href="${p.fb}" class="btn fb" target="_blank" rel="noopener">👍 Xem Facebook</a>`+
+      `<div class="share-row">`+
+        `<button type="button" class="btn sh" onclick="shareProd(${i})">🔗 Chia sẻ</button>`+
+        `<button type="button" class="btn sh" onclick="copyLink(${i})">📋 Copy link</button>`+
+        `<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(prodUrl(i))}" class="btn sh" target="_blank" rel="noopener">📘 Đăng Facebook</a>`+
+      `</div>`;
     const m=document.getElementById('modal'); m.hidden=false; document.body.style.overflow='hidden';
     m.querySelector('.modal-box').scrollTop=0;
+    const h='#sp='+SLUGS[i];
+    if(location.hash!==h) history.replaceState(null,'',h);
   }
-  function closeModal(){document.getElementById('modal').hidden=true;document.body.style.overflow='';}
+  function closeModal(){
+    document.getElementById('modal').hidden=true;document.body.style.overflow='';
+    if(location.hash.startsWith('#sp=')) history.replaceState(null,'',location.pathname+location.search);
+  }
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+  /* ====== CHIA SẺ LINK SẢN PHẨM — link dạng quyenphuongmobile.vn/#sp=ten-san-pham ====== */
+  function slugify(s){
+    return String(s).split('—')[0].normalize('NFD').replace(/[̀-ͯ]/g,'')
+      .replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+  }
+  const SLUGS=(()=>{const seen={};return PRODUCTS.map(p=>{let s=slugify(p.name)||'sp';if(seen[s]){seen[s]++;s+='-'+seen[s];}else seen[s]=1;return s;});})();
+  function prodUrl(i){return location.origin+location.pathname+'#sp='+SLUGS[i];}
+  function toast(msg){
+    let t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+    t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);
+  }
+  function copyLink(i){
+    const url=prodUrl(i);
+    const done=()=>toast('✅ Đã copy link — dán vào Zalo/Messenger để gửi');
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(done,()=>fallbackCopy(url,done));}
+    else fallbackCopy(url,done);
+  }
+  function fallbackCopy(url,done){
+    const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){prompt('Copy link sản phẩm:',url);}
+    ta.remove();
+  }
+  function shareProd(i){
+    const p=PRODUCTS[i];
+    if(navigator.share){
+      navigator.share({title:p.name,text:p.name+' — '+p.price+' | QUYENPHUONG MOBILE',url:prodUrl(i)}).catch(()=>{});
+    } else copyLink(i);
+  }
+  function openFromHash(){
+    const m=location.hash.match(/^#sp=(.+)$/);
+    if(!m) return;
+    const i=SLUGS.indexOf(decodeURIComponent(m[1]));
+    if(i>=0) openModal(i);
+  }
+  window.addEventListener('hashchange',openFromHash);
   document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));
   renderGrid();
+  openFromHash();
 </script>
 </body>
 </html>
