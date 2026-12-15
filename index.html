@@ -153,42 +153,100 @@
 
 <!-- BANNER -->
 <style>
-  .banner{padding:24px 0 6px}
-  .banner-box{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.1);
-    background:radial-gradient(120% 150% at 0% 0%,rgba(224,32,42,.38),transparent 55%),radial-gradient(130% 150% at 100% 100%,rgba(39,169,225,.3),transparent 55%),linear-gradient(135deg,#141d30,#0b1220);
-    display:grid;grid-template-columns:1.45fr .85fr;gap:26px;align-items:center;padding:34px 38px;box-shadow:0 30px 62px -34px rgba(0,0,0,.85)}
-  .banner-badge{display:inline-block;font-size:12.5px;font-weight:700;color:var(--amber);background:rgba(255,179,64,.14);border:1px solid rgba(255,179,64,.35);padding:5px 14px;border-radius:999px}
-  .banner-left h1{font-size:35px;font-weight:900;letter-spacing:.4px;line-height:1.1;margin:13px 0 10px;
-    background:linear-gradient(90deg,#fff,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .banner-left p{color:var(--dim);font-size:15px;max-width:580px;margin-bottom:20px}
-  .banner-left p b{color:var(--txt)}
-  .banner-cta{display:flex;gap:10px;flex-wrap:wrap}
-  .banner-right{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .bstat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;backdrop-filter:blur(4px)}
-  .bstat b{display:block;font-size:22px;font-weight:900;color:var(--amber);line-height:1.1}
-  .bstat span{font-size:11.5px;color:var(--dim)}
-  @media(max-width:760px){.banner-box{grid-template-columns:1fr;padding:26px 22px}.banner-left h1{font-size:27px}.banner-right{grid-template-columns:repeat(4,1fr)}}
-  @media(max-width:460px){.banner-box{padding:22px 18px}.banner-right{grid-template-columns:repeat(2,1fr)}.banner-left h1{font-size:23px}}
+  .banner{padding:22px 0 6px}
+  /* ===== HERO BANNER VÀNG - ĐEN ===== */
+  :root{--g1:#fbe7b0;--g2:#eac474;--g3:#c9962f;--gline:rgba(224,185,110,.42)}
+  .qpb{position:relative;overflow:hidden;border-radius:24px;isolation:isolate;
+    background:radial-gradient(130% 120% at 50% -10%,#1a1710 0%,#0c0a07 46%,#050403 100%);
+    border:1px solid var(--gline);box-shadow:0 34px 70px -38px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,235,190,.08);
+    padding:46px 32px 38px;text-align:center}
+  .qpb::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(60% 50% at 50% 0%,rgba(234,196,116,.14),transparent 70%)}
+  .qpb-deco{position:absolute;color:var(--g2);opacity:.5;z-index:0;pointer-events:none}
+  .qpb-deco svg{display:block;width:100%;height:100%}
+  .qpb-d1{width:80px;height:150px;left:34px;top:64px}
+  .qpb-d2{width:150px;height:96px;right:40px;top:40px}
+  .qpb-d3{width:120px;height:120px;right:56px;bottom:40px}
+  .qpb-d4{width:116px;height:84px;left:48px;bottom:40px}
+  .qpb-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
+  .qpb-mark{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;border:1.6px solid var(--g2);
+    display:flex;align-items:center;justify-content:center;color:var(--g1);
+    background:radial-gradient(circle at 50% 35%,rgba(234,196,116,.22),transparent 70%);box-shadow:0 0 22px -6px rgba(234,196,116,.5)}
+  .qpb-mark svg{width:30px;height:30px}
+  .qpb-word{font-weight:900;letter-spacing:2px;line-height:.92;font-size:clamp(38px,8.5vw,86px);margin:2px 0;
+    background:linear-gradient(180deg,#fdeec0 0%,#eccb7e 40%,#b8842a 58%,#f4dca0 78%,#d7a948 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 2px rgba(0,0,0,.55),0 1px 0 rgba(255,245,210,.25);-webkit-text-stroke:.5px rgba(120,80,20,.25)}
+  .qpb-sub{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 14px}
+  .qpb-sub span{font-weight:700;letter-spacing:9px;font-size:clamp(14px,2.6vw,22px);color:var(--g1);padding-left:9px}
+  .qpb-sub i{height:1px;width:clamp(30px,10vw,90px);background:linear-gradient(90deg,transparent,var(--g2))}
+  .qpb-sub i:last-child{background:linear-gradient(90deg,var(--g2),transparent)}
+  .qpb-cats{font-weight:700;letter-spacing:3px;font-size:clamp(12px,2.4vw,16px);color:#e9dcc2;margin-bottom:24px;text-transform:uppercase}
+  .qpb-cats b{color:var(--g2);font-weight:800}
+  .qpb-feats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .qpb-feat{display:flex;align-items:center;gap:10px;text-align:left;padding:4px 6px;min-width:168px}
+  .qpb-feat svg{width:26px;height:26px;color:var(--g2);flex-shrink:0}
+  .qpb-feat b{display:block;font-size:13px;font-weight:800;color:#fff;letter-spacing:.3px;line-height:1.25;text-transform:uppercase}
+  .qpb-sep{width:1px;height:34px;background:linear-gradient(180deg,transparent,var(--gline),transparent);align-self:center}
+  .qpb-contact{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 26px;justify-content:center;
+    border:1px solid var(--gline);border-radius:16px;padding:14px 26px;background:rgba(234,196,116,.05);margin-bottom:20px}
+  .qpb-c{display:flex;align-items:center;gap:11px;text-align:left}
+  .qpb-c svg{width:22px;height:22px;color:var(--g2);flex-shrink:0}
+  .qpb-c b{display:block;font-size:16px;font-weight:800;color:#fff;letter-spacing:.3px;line-height:1.2}
+  .qpb-c span{font-size:12.5px;color:#b9ad96}
+  .qpb-cta{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}
+  .qpb-btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;padding:11px 22px;border-radius:12px;transition:transform .08s,filter .15s;cursor:pointer;border:0}
+  .qpb-btn:active{transform:scale(.97)}
+  .qpb-btn.gold{background:linear-gradient(135deg,var(--g1),var(--g3));color:#2a1c05;box-shadow:0 10px 26px -10px rgba(234,196,116,.7)}
+  .qpb-btn.gold:hover{filter:brightness(1.06)}
+  .qpb-btn.ghost{background:transparent;color:var(--g1);border:1px solid var(--gline)}
+  .qpb-btn.ghost:hover{background:rgba(234,196,116,.1)}
+  @media(max-width:900px){.qpb-deco{display:none}.qpb{padding:38px 20px 30px}}
+  @media(max-width:560px){
+    .qpb{padding:30px 14px 26px}
+    .qpb-word{font-size:clamp(26px,8.4vw,40px);letter-spacing:.5px}
+    .qpb-sub span{letter-spacing:5px;padding-left:5px}
+    .qpb-feats{gap:8px 14px}
+    .qpb-feat{min-width:0;width:46%;gap:8px}
+    .qpb-feat b{font-size:11.5px}
+    .qpb-sep{display:none}
+    .qpb-contact{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 18px;width:100%}
+  }
 </style>
 <section class="banner">
   <div class="wrap">
-    <div class="banner-box">
-      <div class="banner-left">
-        <span class="banner-badge">⭐ Gần 20 năm tại Hà Nội · 42.000+ theo dõi</span>
-        <h1>QUYENPHUONG MOBILE</h1>
-        <p>Điện thoại · Laptop · Đồng hồ · Phụ kiện — <b>máy mới &amp; cũ, giá tốt, báo đúng tình trạng từng máy</b>. Test tận tay tại shop, bảo hành rõ ràng, ship toàn quốc.</p>
-        <div class="banner-cta">
-          <a href="#noibat" class="btn p">🛒 Xem sản phẩm</a>
-          <a href="tel:0944653579" class="btn s">📞 0944 653 579</a>
-          <a href="https://zalo.me/0944653579" class="btn z" target="_blank" rel="noopener">💬 Zalo</a>
-          <a href="https://www.facebook.com/Quyenphuong216" class="btn fb" target="_blank" rel="noopener">👍 Facebook</a>
+    <div class="qpb">
+      <!-- icon thiết bị trang trí (ẩn trên mobile) -->
+      <div class="qpb-deco qpb-d1" aria-hidden="true"><svg viewBox="0 0 40 74" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="34" height="70" rx="8"/><rect x="15" y="7" width="10" height="2.4" rx="1.2" fill="currentColor" stroke="none"/></svg></div>
+      <div class="qpb-deco qpb-d2" aria-hidden="true"><svg viewBox="0 0 76 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="4" width="52" height="34" rx="3"/><path d="M4 44 h68 l-4-6 H8 Z"/></svg></div>
+      <div class="qpb-deco qpb-d3" aria-hidden="true"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="18" y="18" width="24" height="26" rx="6"/><path d="M23 18 l2-7 h10 l2 7 M23 44 l2 7 h10 l2-7 M42 26 h4"/></svg></div>
+      <div class="qpb-deco qpb-d4" aria-hidden="true"><svg viewBox="0 0 58 42" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="4" width="38" height="34" rx="12"/><circle cx="29" cy="21" r="2.4" fill="currentColor" stroke="none"/></svg></div>
+
+      <div class="qpb-in">
+        <div class="qpb-mark"><svg viewBox="0 0 30 30" fill="currentColor"><rect x="3" y="12" width="2.2" height="6" rx="1.1"/><rect x="7" y="9" width="2.2" height="12" rx="1.1"/><rect x="11" y="5" width="2.2" height="20" rx="1.1"/><rect x="15" y="10" width="2.2" height="10" rx="1.1"/><rect x="19" y="3" width="2.2" height="24" rx="1.1"/><rect x="23" y="11" width="2.2" height="8" rx="1.1"/></svg></div>
+        <div class="qpb-word">QUYENPHUONG</div>
+        <div class="qpb-sub"><i></i><span>MOBILE</span><i></i></div>
+        <div class="qpb-cats">Điện thoại <b>·</b> Laptop <b>·</b> Đồng hồ <b>·</b> Phụ kiện</div>
+
+        <div class="qpb-feats">
+          <div class="qpb-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6"/><path d="M9 14 l-2 8 5-3 5 3 -2-8"/><path d="M9.6 9 l1.6 1.6 L14 7.4"/></svg><b>Hơn 20 năm<br>trong nghề</b></div>
+          <span class="qpb-sep"></span>
+          <div class="qpb-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/><path d="M8 10.5 l2 2 3.2-3.6"/></svg><b>Báo đúng<br>tình trạng máy</b></div>
+          <span class="qpb-sep"></span>
+          <div class="qpb-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13 v-1 a8 8 0 0 1 16 0 v1"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M20 20 a4 3 0 0 1-4 3 h-2"/></svg><b>Tư vấn<br>nhiệt tình</b></div>
+          <span class="qpb-sep"></span>
+          <div class="qpb-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="12" height="10" rx="1.5"/><path d="M14 9 h4 l3 3 v4 h-7 Z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Giao hàng<br>toàn quốc</b></div>
         </div>
-      </div>
-      <div class="banner-right">
-        <div class="bstat"><b>~20</b><span>năm uy tín</span></div>
-        <div class="bstat"><b>42K+</b><span>người theo dõi</span></div>
-        <div class="bstat"><b>Test</b><span>tận tay</span></div>
-        <div class="bstat"><b>Ship</b><span>toàn quốc</span></div>
+
+        <div class="qpb-contact">
+          <div class="qpb-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z"/><circle cx="12" cy="9" r="2.6"/></svg><div><b>Số 9 Ngõ 130 Đốc Ngữ</b><span>Phường Vĩnh Phúc, Quận Ba Đình, Hà Nội</span></div></div>
+          <div class="qpb-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>0944 653 579</b><span>Hỗ trợ nhanh chóng</span></div></div>
+        </div>
+
+        <div class="qpb-cta">
+          <a href="#noibat" class="qpb-btn gold">🛒 Xem sản phẩm</a>
+          <a href="https://m.me/Quyenphuong216" class="qpb-btn ghost" target="_blank" rel="noopener">💬 Nhắn tin Facebook</a>
+        </div>
       </div>
     </div>
   </div>
