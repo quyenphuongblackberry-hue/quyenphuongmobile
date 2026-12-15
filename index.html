@@ -958,8 +958,7 @@
     document.getElementById('mBullets').innerHTML=p.bullets.map(b=>`<li>${b}</li>`).join('');
     const note=document.getElementById('mNote'); note.innerHTML=p.note||''; note.style.display=p.note?'':'none';
     document.getElementById('mCta').innerHTML=
-      `<a href="tel:0944653579" class="btn p">📞 Đặt mua: 0944 653 579</a>`+
-      `<a href="https://m.me/Quyenphuong216" class="btn z" target="_blank" rel="noopener">💬 Nhắn tin Facebook</a>`+
+      `<button type="button" class="btn p" onclick="orderProd(${i})">🛒 Đặt hàng</button>`+
       `<a href="${p.fb}" class="btn fb" target="_blank" rel="noopener">👍 Xem Facebook</a>`+
       `<div class="share-row">`+
         `<button type="button" class="btn sh" onclick="shareProd(${i})">🔗 Chia sẻ</button>`+
@@ -1001,6 +1000,15 @@
     document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy');done();}catch(e){prompt('Copy link sản phẩm:',url);}
     ta.remove();
+  }
+  function orderProd(i){
+    const p=PRODUCTS[i];
+    const msg='🛒 Em muốn ĐẶT MUA sản phẩm này ạ:\n'+p.name+' — '+p.price+'\n'+prodUrl(i);
+    // mở Messenger của shop ngay (trong cú click để không bị chặn popup)
+    window.open('https://m.me/Quyenphuong216','_blank');
+    const done=()=>toast('✅ Đã chép sẵn nội dung đặt hàng (kèm link SP) — qua Messenger dán vào rồi gửi nhé!');
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(msg).then(done,()=>fallbackCopy(msg,done)); }
+    else fallbackCopy(msg,done);
   }
   function shareProd(i){
     const p=PRODUCTS[i];
