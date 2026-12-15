@@ -214,7 +214,11 @@
       .scard:hover .scard-img img{transform:scale(1.06)}
       .scard-tag{position:absolute;top:10px;left:10px;background:rgba(224,32,42,.95);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
       .scard-b{padding:13px 15px 15px;flex:1;display:flex;flex-direction:column}
+      .scard-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
       .scard-cat{font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.4px}
+      .scard-views{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+      .mviews{font-size:13px;font-weight:700;color:var(--dim);margin:-4px 0 10px}
+      .mviews:empty{display:none}
       .scard-b h4{font-size:15px;font-weight:800;margin:5px 0 6px;line-height:1.3}
       .scard-teaser{font-size:12.5px;color:var(--dim);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
       .scard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
@@ -274,6 +278,7 @@
           <div class="combo-info">
             <span class="hot" id="mBadge"></span>
             <h3 id="mName"></h3>
+            <div class="mviews" id="mViews"></div>
             <div class="combo-price"><span class="price" id="mPrice"></span><span class="ship" id="mShip"></span></div>
             <ul id="mBullets"></ul>
             <p class="note" id="mNote"></p>
@@ -830,6 +835,34 @@
   ];
 
   let curCat='all';
+  /* ====== LƯỢT XEM TỪNG SP — đếm chung qua abacus (free, không cần key) ====== */
+  const VIEW_NS='quyenphuongmobile-vn';
+  const VIEWS={};               // index -> số lượt xem (cache)
+  function viewFmt(n){ n=+n||0; return n>=1000?(n/1000).toFixed(n%1000>=100?1:0).replace('.0','')+'k':(''+n); }
+  function paintViews(i){
+    const el=document.getElementById('cv'+i);
+    if(el) el.textContent=VIEWS[i]!=null?('👁 '+viewFmt(VIEWS[i])+' lượt xem'):'';
+  }
+  async function loadViews(){
+    await Promise.allSettled(PRODUCTS.map(async(p,i)=>{
+      try{
+        const r=await fetch('https://abacus.jasoncameron.dev/get/'+VIEW_NS+'/'+SLUGS[i]);
+        if(r.ok){ const j=await r.json(); VIEWS[i]=+j.value||0; }
+        else VIEWS[i]=0;
+      }catch(e){ VIEWS[i]=0; }
+      paintViews(i);
+    }));
+  }
+  async function hitView(i){
+    try{
+      const r=await fetch('https://abacus.jasoncameron.dev/hit/'+VIEW_NS+'/'+SLUGS[i]);
+      if(r.ok){ const j=await r.json(); VIEWS[i]=+j.value||((VIEWS[i]||0)+1); }
+      else VIEWS[i]=(VIEWS[i]||0)+1;
+    }catch(e){ VIEWS[i]=(VIEWS[i]||0)+1; }
+    paintViews(i);
+    const mv=document.getElementById('mViews');
+    if(mv && !document.getElementById('modal').hidden) mv.textContent='👁 '+viewFmt(VIEWS[i])+' lượt xem';
+  }
   function esc(s){return String(s).replace(/"/g,'&quot;');}
   function renderGrid(){
     const g=document.getElementById('prodGrid');
@@ -840,7 +873,7 @@
       return `<article class="scard" onclick="openModal(${i})">
         <div class="scard-img"><img src="${p.imgs[0]}" loading="lazy" alt="${esc(p.name)}"><span class="scard-tag">${p.tag}</span></div>
         <div class="scard-b">
-          <span class="scard-cat">${CATLABEL[p.cat]||''}</span>
+          <div class="scard-topline"><span class="scard-cat">${CATLABEL[p.cat]||''}</span><span class="scard-views" id="cv${i}">${VIEWS[i]!=null?('👁 '+viewFmt(VIEWS[i])):''}</span></div>
           <h4>${p.name}</h4>
           <p class="scard-teaser">${p.teaser}</p>
           <div class="scard-foot"><span><span class="price">${p.price}</span>${old}</span><span class="scard-cta">Chi tiết →</span></div>
@@ -861,6 +894,7 @@
     document.getElementById('mThumbs').innerHTML=p.imgs.map(s=>`<img src="${s}" onclick="document.getElementById('mMain').src=this.src" alt="">`).join('');
     document.getElementById('mBadge').textContent=p.badge;
     document.getElementById('mName').textContent=p.name;
+    document.getElementById('mViews').textContent=VIEWS[i]!=null?('👁 '+viewFmt(VIEWS[i])+' lượt xem'):'';
     document.getElementById('mPrice').textContent=p.price;
     document.getElementById('mShip').innerHTML=p.ship + (p.old?` · <span style="text-decoration:line-through;color:var(--mute)">${p.old}</span>`:'');
     document.getElementById('mBullets').innerHTML=p.bullets.map(b=>`<li>${b}</li>`).join('');
@@ -878,6 +912,7 @@
     m.querySelector('.modal-box').scrollTop=0;
     const h='#sp='+SLUGS[i];
     if(location.hash!==h) history.replaceState(null,'',h);
+    hitView(i);
   }
   function closeModal(){
     document.getElementById('modal').hidden=true;document.body.style.overflow='';
@@ -925,6 +960,7 @@
   document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));
   renderGrid();
   openFromHash();
+  loadViews();
 </script>
 </body>
 </html>
