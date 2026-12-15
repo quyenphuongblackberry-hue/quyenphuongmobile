@@ -456,6 +456,47 @@
   </div>
 </section>
 
+<!-- BÌNH LUẬN FACEBOOK -->
+<style>
+  #binhluan .fb-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:720px;margin:0 auto;min-height:120px}
+  #binhluan .fb-comments,#binhluan .fb-comments span,#binhluan .fb-comments iframe{width:100%!important}
+  .fb-fallback{color:var(--mute);font-size:13px;text-align:center;margin-top:14px}
+  .fb-fallback a{color:var(--cyan);font-weight:700}
+</style>
+<section id="binhluan">
+  <div class="wrap">
+    <h2 class="sh">Bình luận &amp; <span class="accent">hỏi đáp</span></h2>
+    <p class="sub">Để lại bình luận bằng chính tài khoản Facebook của bạn — shop trả lời nhanh nhất có thể.</p>
+    <div class="fb-wrap">
+      <div id="fb-root"></div>
+      <div class="fb-comments" data-href="https://quyenphuongmobile.vn/" data-width="100%" data-numposts="8" data-order-by="reverse_time" data-colorscheme="dark"></div>
+    </div>
+    <p class="fb-fallback">Nếu ô bình luận không hiện (một số trình duyệt chặn Facebook), bạn bình luận trực tiếp trên <a href="https://www.facebook.com/Quyenphuong216" target="_blank" rel="noopener">Facebook của shop</a> nhé 💬</p>
+  </div>
+</section>
+
+<!-- THANH LIÊN HỆ NỔI GÓC PHẢI -->
+<style>
+  .floatbar{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:12px}
+  .fcnt{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;box-shadow:0 10px 22px -8px rgba(0,0,0,.6);transition:transform .15s}
+  .fcnt:hover{transform:scale(1.09)}
+  .fcnt svg{width:26px;height:26px;position:relative;z-index:2}
+  .fcnt.call{background:#16a34a}
+  .fcnt.mess{background:linear-gradient(135deg,#00b2ff,#006aff)}
+  .fcnt.zalo{background:#0068ff}
+  .fcnt .zlabel{font-size:13px;font-weight:800;letter-spacing:-.3px;position:relative;z-index:2}
+  .fcnt .lbl{position:absolute;right:62px;white-space:nowrap;background:#0f1a2c;border:1px solid var(--line);color:#fff;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;opacity:0;pointer-events:none;transform:translateX(8px);transition:.16s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+  .fcnt:hover .lbl{opacity:1;transform:translateX(0)}
+  .fcnt.call::after{content:"";position:absolute;inset:0;border-radius:50%;animation:fpulse 1.8s infinite}
+  @keyframes fpulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%{box-shadow:0 0 0 13px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+  @media(max-width:560px){.floatbar{right:10px;gap:10px}.fcnt{width:46px;height:46px}.fcnt svg{width:23px;height:23px}}
+</style>
+<div class="floatbar" aria-label="Liên hệ nhanh">
+  <a class="fcnt call" href="tel:0944653579" aria-label="Gọi 0944 653 579"><span class="lbl">Gọi: 0944 653 579</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.4.6 3.6.6.6 0 1 .5 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.2 2.2Z"/></svg></a>
+  <a class="fcnt mess" href="https://m.me/Quyenphuong216" target="_blank" rel="noopener" aria-label="Nhắn Messenger"><span class="lbl">Nhắn Messenger</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.3 5.4 3.5 7.1V22l3.3-1.8c.9.25 1.9.4 3.2.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2Zm1.1 12.2-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.3 5.7Z"/></svg></a>
+  <a class="fcnt zalo" href="https://zalo.me/0944653579" target="_blank" rel="noopener" aria-label="Chat Zalo"><span class="lbl">Chat Zalo</span><span class="zlabel">Zalo</span></a>
+</div>
+
 <footer>
   <div class="wrap">
     © 2026 <b>QUYENPHUONG MOBILE</b> · Điện thoại · Laptop · Đồng hồ · Phụ kiện · Số 9 ngõ 130 Đốc Ngữ, Hà Nội · 0944 653 579<br>
@@ -1028,5 +1069,7 @@
   openFromHash();
   loadViews();
 </script>
+<!-- Facebook SDK cho ô bình luận -->
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v21.0"></script>
 </body>
 </html>
