@@ -458,7 +458,8 @@
 
 <!-- BÌNH LUẬN FACEBOOK -->
 <style>
-  #binhluan .fb-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:720px;margin:0 auto;min-height:120px}
+  #binhluan .fb-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:720px;margin:0 auto}
+  #binhluan .fb-wrap:empty,#binhluan .fb-wrap:has(.fb-comments iframe[height="0"]){display:none}
   #binhluan .fb-comments,#binhluan .fb-comments span,#binhluan .fb-comments iframe{width:100%!important}
   .fb-fallback{color:var(--mute);font-size:13px;text-align:center;margin-top:14px}
   .fb-fallback a{color:var(--cyan);font-weight:700}
