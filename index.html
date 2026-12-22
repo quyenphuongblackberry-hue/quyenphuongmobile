@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QUYENPHUONG MOBILE — Điện thoại · Laptop · Đồng hồ · Phụ kiện | Hà Nội</title>
 <meta name="description" content="Quyenphuong Mobile — gần 20 năm tại Hà Nội. Mua bán điện thoại, laptop, đồng hồ, phụ kiện (mới & cũ), báo đúng tình trạng từng máy. Test tận tay, bảo hành rõ ràng. Hotline 0944 653 579.">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:image" content="https://quyenphuongmobile.vn/logo.jpg">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
@@ -25,8 +28,7 @@
   header{position:sticky;top:0;z-index:50;background:rgba(10,15,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:16px;height:64px}
   .brand{display:flex;align-items:center;gap:11px}
-  .logo{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;
-    background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -6px rgba(224,32,42,.7)}
+  .logo{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:block;object-fit:cover;background:#fff34f;box-shadow:0 6px 14px -6px rgba(255,243,79,.5)}
   .brand b{font-size:15px;font-weight:800;letter-spacing:.3px;line-height:1.1}
   .brand span{display:block;font-size:11px;color:var(--mute);font-weight:600}
   .menu{display:flex;gap:4px;margin-left:auto;align-items:center}
@@ -136,7 +138,7 @@
 <header>
   <div class="wrap nav">
     <a href="#" class="brand">
-      <span class="logo">QP</span>
+      <img class="logo" src="logo.jpg" alt="Quyenphuong Mobile logo">
       <b>QUYENPHUONG MOBILE<span>Gần 20 năm · Điện thoại · Laptop · Đồng hồ</span></b>
     </a>
     <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
